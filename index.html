@@ -42,7 +42,6 @@
     z-index: 1;
     touch-action: none;
   }
-
   .hidden { display: none !important; }
 
   #portrait-lock {
@@ -61,6 +60,7 @@
   #portrait-lock h2 { font-size: 22px; color: #ffd000; }
   #portrait-lock p { font-size: 14px; color: #cbd5e1; max-width: 310px; }
 
+  /* AUTH */
   #auth-screen {
     position: fixed;
     inset: 0;
@@ -77,9 +77,9 @@
   }
   .auth-box {
     width: 100%;
-    max-width: 680px;
-    background: rgba(7, 19, 48, 0.94);
-    border: 2px solid rgba(255, 208, 0, 0.5);
+    max-width: 700px;
+    background: rgba(7, 19, 48, 0.95);
+    border: 2px solid rgba(255, 208, 0, 0.55);
     border-radius: 18px;
     padding: 12px 16px;
     display: grid;
@@ -96,7 +96,7 @@
   .auth-title h1 { font-size: 20px; font-weight: 900; color: #ffd000; letter-spacing: 1.5px; }
   .auth-title span { font-size: 11px; color: #93c5fd; font-weight: 800; }
   .auth-col {
-    background: rgba(15, 32, 74, 0.8);
+    background: rgba(15, 32, 74, 0.85);
     border: 1px solid rgba(255,255,255,0.16);
     border-radius: 12px;
     padding: 9px 11px;
@@ -110,9 +110,9 @@
     background: #071329;
     border: 1.5px solid rgba(255,255,255,0.28);
     border-radius: 9px;
-    padding: 7px 10px;
+    padding: 6px 10px;
     color: #fff;
-    font-size: 13px;
+    font-size: 12.5px;
     outline: none;
   }
   .inp:focus { border-color: #ffd000; }
@@ -121,21 +121,21 @@
     color: #111827;
     border: none;
     border-radius: 10px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     font-weight: 900;
-    font-size: 11.5px;
+    font-size: 11px;
   }
   .btn-blue {
     background: linear-gradient(180deg, #38bdf8, #2563eb);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     font-weight: 900;
-    font-size: 11.5px;
+    font-size: 11px;
   }
   .acc-slot {
-    background: rgba(7, 19, 48, 0.88);
+    background: rgba(7, 19, 48, 0.9);
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 9px;
     padding: 6px 8px;
@@ -146,6 +146,7 @@
   }
   .auth-msg { grid-column: 1 / -1; font-size: 11px; color: #fda4af; font-weight: 800; min-height: 14px; }
 
+  /* LOBBY */
   #lobby {
     position: fixed;
     inset: 0;
@@ -165,7 +166,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: rgba(8, 22, 54, 0.82);
+    background: rgba(8, 22, 54, 0.85);
     border: 2px solid rgba(255, 255, 255, 0.25);
     border-radius: 12px;
     padding: 3px 10px 3px 5px;
@@ -182,28 +183,37 @@
     font-size: 13px;
     border: 1.5px solid #fff;
   }
-  .trophy-meter { display: flex; flex-direction: column; gap: 2px; min-width: 96px; }
+  .trophy-meter { display: flex; flex-direction: column; gap: 1px; min-width: 105px; }
   .acc-name-line { font-size: 10px; color: #93c5fd; font-weight: 800; }
   .trophy-num { font-size: 12px; font-weight: 900; color: #ffd000; }
 
-  .top-currencies { display: flex; align-items: center; gap: 6px; }
+  .top-currencies { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .curr-pill {
-    background: rgba(8, 22, 54, 0.85);
+    background: rgba(8, 22, 54, 0.88);
     border: 1.5px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
-    padding: 4px 9px;
-    font-size: 11px;
+    padding: 3px 8px;
+    font-size: 10.5px;
     font-weight: 900;
   }
   .c-cores { color: #fde047; border-color: rgba(253, 224, 71, 0.5); }
   .c-gems  { color: #4ade80; border-color: rgba(74, 222, 128, 0.5); }
   .c-pts   { color: #f472b6; border-color: rgba(244, 114, 182, 0.5); }
+  .icon-pill {
+    background: rgba(15, 34, 78, 0.9);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 900;
+  }
   .logout-mini {
-    background: rgba(220, 38, 38, 0.85);
+    background: rgba(220, 38, 38, 0.88);
     border: 1px solid #fca5a5;
     color: #fff;
     border-radius: 999px;
-    padding: 4px 8px;
+    padding: 3px 8px;
     font-size: 10px;
     font-weight: 900;
   }
@@ -243,18 +253,28 @@
     gap: 2px;
   }
   .hero-rank-banner {
-    background: rgba(8, 22, 54, 0.88);
+    background: rgba(8, 22, 54, 0.9);
     border: 2px solid #ffd000;
     border-radius: 10px;
-    padding: 3px 12px;
-    font-size: 11px;
+    padding: 2px 11px;
+    font-size: 10.5px;
     font-weight: 900;
     color: #ffd000;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-  #hero-stage-canvas { position: static; width: 164px; height: 124px; }
-  .hero-label { font-size: 14px; font-weight: 900; letter-spacing: 0.8px; }
-  .hero-mini-stats { display: flex; gap: 6px; font-size: 10px; font-weight: 800; }
-  .hero-mini-stats span { background: rgba(8, 22, 54, 0.78); padding: 2px 7px; border-radius: 7px; }
+  .rarity-pill {
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    color: #090d16;
+    font-weight: 900;
+  }
+  #hero-stage-canvas { position: static; width: 170px; height: 122px; }
+  .hero-label { font-size: 13.5px; font-weight: 900; letter-spacing: 0.7px; }
+  .hero-mini-stats { display: flex; gap: 5px; font-size: 9.5px; font-weight: 800; flex-wrap: wrap; justify-content: center; }
+  .hero-mini-stats span { background: rgba(8, 22, 54, 0.82); padding: 2px 7px; border-radius: 7px; }
 
   .bottom-bar {
     display: grid;
@@ -275,14 +295,14 @@
   .pass-fill { height: 100%; width: 0%; background: #ffd000; transition: width 0.2s; }
 
   .mode-picker {
-    background: rgba(8, 22, 54, 0.88);
+    background: rgba(8, 22, 54, 0.9);
     border: 2px solid rgba(255, 255, 255, 0.28);
     border-radius: 11px;
-    padding: 5px 10px;
+    padding: 4px 10px;
     text-align: center;
   }
-  .mode-title { font-size: 12px; font-weight: 900; color: #fff; }
-  .mode-sub { font-size: 9.5px; color: #fde047; font-weight: 800; }
+  .mode-title { font-size: 11.5px; font-weight: 900; color: #fff; }
+  .mode-sub { font-size: 9px; color: #fde047; font-weight: 800; }
 
   .play-btn {
     background: linear-gradient(180deg, #ffd000, #f59e0b);
@@ -295,93 +315,313 @@
     box-shadow: 0 4px 0 #b45309;
   }
 
+  /* MODAL DRAWER */
   #modal-drawer {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: linear-gradient(180deg, #1b1144 0%, #09132e 100%);
+    background: linear-gradient(180deg, #0b2970 0%, #071538 100%);
     padding:
-      max(8px, env(safe-area-inset-top))
+      max(7px, env(safe-area-inset-top))
       max(12px, env(safe-area-inset-right))
-      max(8px, env(safe-area-inset-bottom))
+      max(7px, env(safe-area-inset-bottom))
       max(12px, env(safe-area-inset-left));
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
-  .drawer-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .drawer-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .drawer-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .drawer-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
   .d-tab {
     background: #132347;
     border: 1.5px solid rgba(255,255,255,0.22);
     color: #cbd5e1;
-    padding: 5px 10px;
-    border-radius: 9px;
+    padding: 4px 9px;
+    border-radius: 8px;
     font-weight: 800;
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .d-tab.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
   .close-btn {
     background: #dc2626;
     border: none;
     color: #fff;
-    padding: 5px 12px;
-    border-radius: 9px;
+    padding: 4px 11px;
+    border-radius: 8px;
     font-weight: 900;
-    font-size: 11px;
+    font-size: 10.5px;
   }
 
+  /* CLASHER & EXTRAS VIEW */
   .drawer-body {
     flex: 1;
     display: grid;
-    grid-template-columns: 205px 1fr;
-    gap: 10px;
+    grid-template-columns: 215px 1fr;
+    gap: 9px;
     min-height: 0;
   }
   .upg-card {
-    background: rgba(10, 20, 46, 0.92);
-    border: 1.5px solid rgba(255,255,255,0.18);
+    background: rgba(10, 20, 46, 0.94);
+    border: 1.5px solid rgba(255,255,255,0.2);
     border-radius: 12px;
-    padding: 9px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
+    overflow-y: auto;
   }
   .upg-action {
     background: linear-gradient(180deg, #22c55e, #15803d);
     border: none;
     color: #fff;
-    padding: 7px 9px;
-    border-radius: 9px;
+    padding: 6px 8px;
+    border-radius: 8px;
     font-weight: 900;
-    font-size: 10.5px;
+    font-size: 10px;
   }
   .upg-action:disabled { opacity: 0.4; cursor: not-allowed; }
-
   .grid-list {
     overflow-y: auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
+    gap: 6px;
     padding-right: 3px;
   }
   .slot-card {
-    background: rgba(19, 35, 71, 0.92);
-    border: 1.5px solid rgba(255,255,255,0.16);
+    background: rgba(19, 35, 71, 0.94);
+    border: 1.5px solid rgba(255,255,255,0.18);
     border-radius: 10px;
-    padding: 7px 8px;
+    padding: 6px 8px;
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
   .slot-card.active { border-color: #ffd000; background: #1c3569; }
   .slot-card.ready  { border-color: #4ade80; background: #133b2e; }
-  .slot-card.locked { opacity: 0.8; border-style: dashed; }
-  .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; }
+  .slot-card.locked { opacity: 0.82; border-style: dashed; }
+  .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 900; }
   .dot { width: 9px; height: 9px; border-radius: 50%; }
-  .slot-sub { font-size: 10px; color: #cbd5e1; }
+  .slot-sub { font-size: 9.5px; color: #cbd5e1; }
 
+  /* SHOP VIEW (Bild 2 Style: Special Offer links + Daily Deals + Rubriken unten) */
+  #drawer-shop-view {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 0;
+  }
+  .shop-main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 165px 1fr 145px;
+    gap: 8px;
+    min-height: 0;
+  }
+  .shop-special-card {
+    background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .shop-banner-tag {
+    background: #f59e0b;
+    color: #111;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 6px;
+    width: 100%;
+  }
+  .shop-daily-box {
+    background: rgba(15, 45, 118, 0.92);
+    border: 2px solid rgba(147, 197, 253, 0.45);
+    border-radius: 12px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+  }
+  .shop-daily-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #fde047;
+  }
+  .shop-daily-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    min-height: 0;
+  }
+  .deal-tile {
+    background: linear-gradient(180deg, #2563eb, #172554);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 9px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .deal-tile.mythic {
+    background: linear-gradient(180deg, #dc2626, #7f1d1d);
+    border-color: #fca5a5;
+  }
+  .deal-price {
+    width: 100%;
+    background: rgba(5, 12, 29, 0.85);
+    border-radius: 6px;
+    padding: 2px 4px;
+    font-size: 10px;
+    font-weight: 900;
+    color: #4ade80;
+  }
+  .shop-side-skin {
+    background: linear-gradient(180deg, #0ea5e9, #1e3a8a);
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .shop-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .shop-cat-btn {
+    background: #0d2259;
+    border: 1.5px solid rgba(255,255,255,0.22);
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 4px 6px;
+    font-size: 9.5px;
+    font-weight: 900;
+  }
+  .shop-cat-btn.active { background: #ffd000; color: #111827; border-color: #fff; }
+
+  /* VOLT PASS VIEW (Bild 3 Style: Banner links + XP-Leiste + Stufen-Track + Quests) */
+  #drawer-pass-view {
+    flex: 1;
+    background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%);
+    border: 2px solid #c4b5fd;
+    border-radius: 14px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+  }
+  .pass-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pass-subtabs { display: flex; gap: 6px; }
+  .pass-subtab {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid #a78bfa;
+    color: #ddd6fe;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 900;
+  }
+  .pass-subtab.active { background: #f97316; color: #fff; border-color: #fde047; }
+  .pass-xp-meter {
+    flex: 1;
+    max-width: 240px;
+    background: rgba(10, 15, 35, 0.85);
+    border: 1.5px solid #ffd000;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 10px;
+    font-weight: 900;
+    color: #fde047;
+    text-align: center;
+  }
+  .pass-road-wrap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 138px 1fr;
+    gap: 8px;
+    min-height: 0;
+  }
+  .pass-season-card {
+    background: linear-gradient(180deg, #2563eb, #1e1b4b);
+    border: 2px solid #fde047;
+    border-radius: 12px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .pass-scroll-track {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    align-items: center;
+    padding: 4px 2px;
+  }
+  .pass-step-col {
+    min-width: 104px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .pass-reward-card {
+    width: 100%;
+    flex: 1;
+    background: linear-gradient(180deg, #7e22ce, #4c1d95);
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+  }
+  .pass-reward-card.claimed { border-color: #4ade80; background: linear-gradient(180deg, #166534, #14532d); }
+  .pass-reward-card.ready   { border-color: #ffd000; box-shadow: 0 0 10px rgba(255,208,0,0.45); }
+  .pass-milestone-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f59e0b;
+    border: 2px solid #fff;
+    color: #111;
+    font-size: 10.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* FRIENDS & CHAT */
   .friends-layout {
     flex: 1;
     display: grid;
@@ -427,23 +667,24 @@
   .msg-them { align-self: flex-start; background: #1e293b; color: #e2e8f0; }
   .chat-send-row { display: flex; gap: 6px; }
 
+  /* INGAME HUD & TOUCH */
   #hud {
     position: fixed;
-    top: max(7px, env(safe-area-inset-top));
+    top: max(6px, env(safe-area-inset-top));
     left: max(12px, env(safe-area-inset-left));
     right: max(12px, env(safe-area-inset-right));
     z-index: 10;
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 900;
     pointer-events: none;
   }
   .hud-tag {
-    background: rgba(8, 22, 54, 0.84);
+    background: rgba(8, 22, 54, 0.86);
     border: 1.5px solid rgba(255,255,255,0.25);
     border-radius: 999px;
-    padding: 4px 10px;
+    padding: 3px 9px;
   }
   #touch-ui { position: fixed; inset: 0; z-index: 15; pointer-events: none; touch-action: none; }
   #stick-zone {
@@ -473,14 +714,14 @@
     bottom: max(14px, env(safe-area-inset-bottom));
     display: flex;
     align-items: flex-end;
-    gap: 10px;
+    gap: 9px;
     pointer-events: auto;
     touch-action: none;
   }
   #aim-zone {
     position: relative;
-    width: 98px;
-    height: 98px;
+    width: 96px;
+    height: 96px;
     border-radius: 50%;
     background: rgba(239, 68, 68, 0.35);
     border: 2.5px solid #fca5a5;
@@ -488,8 +729,8 @@
   }
   #aim-knob {
     position: absolute;
-    left: 25px;
-    top: 25px;
+    left: 24px;
+    top: 24px;
     width: 48px;
     height: 48px;
     border-radius: 50%;
@@ -511,9 +752,11 @@
     justify-content: center;
     touch-action: none;
   }
+  #btn-gadget { width: 46px; height: 46px; background: #22c55e; color: #052e16; font-size: 9px; }
+  #btn-gadget.used { opacity: 0.4; background: #475569; color: #cbd5e1; }
   #btn-super { width: 54px; height: 54px; background: #475569; color: #cbd5e1; font-size: 10px; }
   #btn-super.ready { background: #ffd000; color: #111; box-shadow: 0 0 14px #ffd000; }
-  #btn-dash  { width: 48px; height: 48px; background: #38bdf8; color: #111; font-size: 10px; }
+  #btn-dash  { width: 46px; height: 46px; background: #38bdf8; color: #111; font-size: 9.5px; }
 
   #gameover {
     position: fixed;
@@ -534,21 +777,22 @@
 <div id="portrait-lock">
   <div style="font-size:38px;">↻ 📱</div>
   <h2>NUR QUERFORMAT</h2>
-  <p>Bitte drehe dein iPhone oder Android-Handy ins Querformat. Im Hochformat ist Spielen gesperrt.</p>
+  <p>Bitte drehe dein Handy ins Querformat. Im Hochformat ist Spielen gesperrt.</p>
 </div>
 
 <canvas id="c"></canvas>
 
+<!-- AUTH SCREEN -->
 <div id="auth-screen">
   <div class="auth-box">
     <div class="auth-title">
       <h1>VOLT CLASH</h1>
-      <span>MAX. 2 ACCOUNTS PRO GERÄT (<span id="acc-count-label">0/2</span>)</span>
+      <span>MAX. 2 ACCOUNTS • KEINE DOPPELTEN NAMEN (<span id="acc-count-label">0/2</span>)</span>
     </div>
 
     <div class="auth-col">
       <h3>LOGIN &amp; NEUER ACCOUNT</h3>
-      <input type="text" class="inp" id="auth-user" placeholder="Name eingeben..." maxlength="16" autocomplete="off" />
+      <input type="text" class="inp" id="auth-user" placeholder="Einzigartiger Name..." maxlength="16" autocomplete="off" />
       <input type="password" class="inp" id="auth-pass" placeholder="Passwort (min. 4 Zeichen)" maxlength="24" />
       <div style="display:flex;gap:6px;">
         <button type="button" class="btn-blue" style="flex:1;" id="btn-login">EINLOGGEN</button>
@@ -568,6 +812,7 @@
   </div>
 </div>
 
+<!-- LOBBY -->
 <div id="lobby" class="hidden">
   <div class="top-hud">
     <div class="profile-box">
@@ -582,6 +827,7 @@
       <div class="curr-pill c-cores">⚡ <span id="lob-cores">0</span></div>
       <div class="curr-pill c-gems">💎 <span id="lob-gems">0</span></div>
       <div class="curr-pill c-pts">🔋 <span id="lob-pts">0</span></div>
+      <button type="button" class="icon-pill" id="sound-toggle-btn">🔊 TON: AN</button>
       <button type="button" class="logout-mini" id="logout-btn">LOGOUT</button>
     </div>
   </div>
@@ -594,13 +840,17 @@
     </div>
 
     <div class="center-hero">
-      <div class="hero-rank-banner">RANG <span id="hero-rank">1</span> • 🏆 <span id="hero-trophies">0</span></div>
-      <canvas id="hero-stage-canvas" width="164" height="124"></canvas>
-      <div class="hero-label" id="hero-title">VOLT</div>
+      <div class="hero-rank-banner">
+        <span class="rarity-pill" id="hero-rarity-badge">SELTEN</span>
+        <span>RANG <b id="hero-rank">1</b> • 🏆 <b id="hero-trophies">0</b></span>
+      </div>
+      <canvas id="hero-stage-canvas" width="170" height="122"></canvas>
+      <div class="hero-label" id="hero-title">DINO-REITER DRACO</div>
       <div class="hero-mini-stats">
         <span>LVL <b id="hero-lvl">1</b></span>
-        <span>SCHADEN <b id="hero-dmg">360</b></span>
-        <span>HP <b id="hero-hp">2600</b></span>
+        <span>SCHADEN <b id="hero-dmg">490</b></span>
+        <span>HP <b id="hero-hp">3850</b></span>
+        <span>MEISTERUNG <b id="hero-mastery">1</b></span>
       </div>
     </div>
 
@@ -616,45 +866,109 @@
       <div class="pass-track"><div class="pass-fill" id="pass-fill"></div></div>
     </div>
 
-    <div class="mode-picker">
-      <div class="mode-title">SOLO SHOWDOWN</div>
-      <div class="mode-sub">Breiter Kegel • Steckdosen • Super nach 4 Schüssen</div>
+    <div class="mode-picker" id="cycle-map-btn">
+      <div class="mode-title" id="map-title">MAP: NEON-ARENA (KLICK = WECHSELN)</div>
+      <div class="mode-sub">Steckdosen • Boost-Pads • Fässer • Super nach 4 Schüssen</div>
     </div>
 
     <button type="button" class="play-btn" id="play-btn">PLAY</button>
   </div>
 </div>
 
+<!-- DRAWER -->
 <div id="modal-drawer" class="hidden">
   <div class="drawer-top">
     <div class="drawer-tabs">
       <button type="button" class="d-tab active" id="tab-clashers">CLASHER (20)</button>
       <button type="button" class="d-tab" id="tab-shop">SHOP</button>
       <button type="button" class="d-tab" id="tab-pass">VOLT PASS</button>
-      <button type="button" class="d-tab" id="tab-friends">FREUNDE &amp; CHAT</button>
+      <button type="button" class="d-tab" id="tab-friends">FREUNDE &amp; REKORDE</button>
     </div>
     <button type="button" class="close-btn" id="close-drawer-btn">SCHLIESSEN</button>
   </div>
 
+  <!-- CLASHER & SKINS VIEW -->
   <div id="drawer-standard-view" class="drawer-body">
     <div class="upg-card">
       <div>
-        <div style="font-size:13px;font-weight:900;color:#ffd000;" id="drawer-hero-name">VOLT</div>
-        <div style="font-size:10px;color:#cbd5e1;margin-top:2px;" id="drawer-hero-desc">Blitz-Kämpfer • 3er-Salve</div>
-        <div style="font-size:10px;color:#7dd3fc;margin-top:4px;" id="drawer-super-info">Super: 360°-Blitzsturm</div>
-        <div style="font-size:11px;margin-top:6px;">Level / Stufe: <b id="drawer-lvl">1</b></div>
-        <div style="font-size:11px;">Schaden / XP: <b id="drawer-dmg">360</b></div>
-        <div style="font-size:11px;">HP / Info: <b id="drawer-hp">2600</b></div>
+        <div style="font-size:13px;font-weight:900;color:#ffd000;" id="drawer-hero-name">DRACO</div>
+        <div style="font-size:9.5px;font-weight:900;margin-top:2px;" id="drawer-rarity-tag">SELTEN</div>
+        <div style="font-size:10px;color:#cbd5e1;margin-top:3px;" id="drawer-hero-desc">Drachen-Reiter • Flammen-Kegel</div>
+        <div style="font-size:10px;color:#7dd3fc;margin-top:3px;" id="drawer-super-info">Super: Flammenstoß</div>
+        <div style="font-size:10px;color:#86efac;margin-top:2px;" id="drawer-gadget-info">Gadget: Blitz-Schild</div>
+        <div style="font-size:10.5px;margin-top:5px;">Level: <b id="drawer-lvl">1</b> | Meisterschaft: <b id="drawer-mastery">1</b></div>
+        <div style="font-size:10.5px;">Schaden: <b id="drawer-dmg">490</b> | HP: <b id="drawer-hp">3850</b></div>
       </div>
       <button type="button" class="upg-action" id="drawer-upg-btn">SCHADEN + (⚡ 240)</button>
     </div>
     <div class="grid-list" id="drawer-grid"></div>
   </div>
 
+  <!-- SHOP VIEW (Bild 2 Layout) -->
+  <div id="drawer-shop-view" class="hidden">
+    <div class="shop-main-grid">
+      <div class="shop-special-card" id="shop-special-offer">
+        <div class="shop-banner-tag">SPECIAL OFFER • NEU</div>
+        <canvas id="shop-special-canvas" width="90" height="72"></canvas>
+        <div style="font-size:11px;font-weight:900;">3x MEGA-BOX</div>
+        <div style="font-size:9px;color:#fef08a;">+900 ⚡ &amp; +90 🔋</div>
+        <div class="deal-price" style="color:#ffd000;">💎 119</div>
+      </div>
+
+      <div class="shop-daily-box">
+        <div class="shop-daily-head">
+          <span>DAILY DEALS</span>
+          <span id="shop-status-msg" style="color:#4ade80;font-size:9.5px;">TIPPE ZUM KAUFEN</span>
+        </div>
+        <div class="shop-daily-grid" id="shop-daily-grid"></div>
+      </div>
+
+      <div class="shop-side-skin" id="shop-side-offer">
+        <div class="shop-banner-tag" style="background:#38bdf8;color:#051129;">CLASHER-DEAL</div>
+        <canvas id="shop-side-canvas" width="88" height="72"></canvas>
+        <div style="font-size:10.5px;font-weight:900;" id="shop-side-title">NEUER CLASHER</div>
+        <div class="deal-price" id="shop-side-price">💎 140</div>
+      </div>
+    </div>
+
+    <div class="shop-bottom-nav">
+      <button type="button" class="shop-cat-btn active" data-scat="all">OFFERS</button>
+      <button type="button" class="shop-cat-btn" data-scat="boxes">BOXES</button>
+      <button type="button" class="shop-cat-btn" data-scat="skins">SKINS</button>
+      <button type="button" class="shop-cat-btn" data-scat="resources">RESOURCES</button>
+    </div>
+  </div>
+
+  <!-- VOLT PASS VIEW (Bild 3 Layout) -->
+  <div id="drawer-pass-view" class="hidden">
+    <div class="pass-top-bar">
+      <div class="pass-subtabs">
+        <button type="button" class="pass-subtab active" id="pass-tab-rewards">REWARDS</button>
+        <button type="button" class="pass-subtab" id="pass-tab-quests">QUESTS</button>
+      </div>
+      <div class="pass-xp-meter" id="pass-xp-header">XP 0 / 9200 • STUFE 0/10</div>
+      <div style="font-size:10.5px;font-weight:900;color:#4ade80;">💎 <span id="pass-gem-counter">0</span></div>
+    </div>
+
+    <div class="pass-road-wrap" id="pass-rewards-panel">
+      <div class="pass-season-card">
+        <div style="background:#f59e0b;color:#111;font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:5px;width:100%;">VOLT PASS SEASON</div>
+        <canvas id="pass-hero-canvas" width="90" height="70"></canvas>
+        <div style="font-size:9.5px;font-weight:900;color:#fde047;">ARENA &amp; STECKDOSEN</div>
+        <div style="background:#22c55e;color:#052e16;font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:5px;width:100%;">✓ AKTIV</div>
+      </div>
+      <div class="pass-scroll-track" id="pass-scroll-track"></div>
+    </div>
+
+    <div class="grid-list hidden" id="pass-quests-panel" style="grid-template-columns:repeat(3,1fr);"></div>
+  </div>
+
+  <!-- FRIENDS, CHAT & RECORDS -->
   <div id="drawer-friends-view" class="friends-layout hidden">
     <div class="friends-panel">
+      <div style="font-size:10px;font-weight:900;color:#fde047;" id="records-banner">REKORDE: 0 KILLS BEST • 0 MATCHES</div>
       <div style="display:flex;gap:5px;">
-        <input type="text" class="inp" id="friend-add-input" placeholder="Freund-Name..." maxlength="16" />
+        <input type="text" class="inp" id="friend-add-input" placeholder="Einzigartiger Freund-Name..." maxlength="16" />
         <button type="button" class="btn-gold" id="friend-add-btn">+</button>
       </div>
       <div class="friends-list" id="friends-list"></div>
@@ -671,20 +985,25 @@
   </div>
 </div>
 
+<!-- INGAME HUD -->
 <div id="hud" class="hidden">
-  <div class="hud-tag">KILLS: <span id="g-kills">0</span> | +⚡ <span id="g-cores">0</span> | +💎 <span id="g-gems">0</span></div>
+  <div class="hud-tag">KILLS: <span id="g-kills">0</span> | PWR: <span id="g-pwr">1</span> | +⚡ <span id="g-cores">0</span> | +💎 <span id="g-gems">0</span></div>
+  <div class="hud-tag" id="g-hide-status">SICHTBAR</div>
   <div class="hud-tag">HP: <span id="g-hp">0</span> | SUPER: <span id="g-super">0/4</span></div>
 </div>
 
+<!-- TOUCH CONTROLS -->
 <div id="touch-ui" class="hidden">
   <div id="stick-zone"><div id="stick-knob"></div></div>
   <div class="pad-right">
+    <button type="button" class="g-btn" id="btn-gadget">SCHILD</button>
     <button type="button" class="g-btn" id="btn-dash">DASH</button>
     <button type="button" class="g-btn" id="btn-super">SUPER</button>
     <div id="aim-zone"><div id="aim-knob">ZIEL</div></div>
   </div>
 </div>
 
+<!-- GAMEOVER -->
 <div id="gameover" class="hidden">
   <h2 style="font-size:24px;color:#ffd000;">MATCH BEENDET</h2>
   <p style="font-size:13px;color:#cbd5e1;" id="go-text"></p>
@@ -692,90 +1011,140 @@
 </div>
 
 <script>
-const DEVICE_STORE_KEY = 'volt_clash_device_accounts_v6';
+const DEVICE_STORE_KEY = 'volt_clash_device_accounts_v8';
 const MAX_ACCOUNTS_PER_DEVICE = 2;
 
-// Jeder Clasher hat eigenen Angriffstyp (atkType) & eigene Super-Attacke (superType), breiterer Kegel & kürzere Reichweite
+const RARITY_META = {
+  rare:      { label: 'SELTEN',       color: '#4ade80' },
+  superRare: { label: 'SUPER SELTEN', color: '#38bdf8' },
+  epic:      { label: 'EPISCH',       color: '#c084fc' },
+  mythic:    { label: 'MYTHISCH',     color: '#f43f5e' },
+  legendary: { label: 'LEGENDÄR',     color: '#ffd000' }
+};
+
+const MAPS = [
+  { id: 'neon', name: 'NEON-ARENA',    bg: '#0b1c48', grid: 'rgba(56,189,248,0.12)', wall: '#1e293b', wallStroke: '#38bdf8' },
+  { id: 'lava', name: 'VULKAN-KRATER', bg: '#2b0d0c', grid: 'rgba(251,146,60,0.12)', wall: '#3f1d18', wallStroke: '#fb923c' },
+  { id: 'frost',name: 'FROST-BASIS',   bg: '#09243b', grid: 'rgba(186,230,253,0.14)',wall: '#163a59', wallStroke: '#7dd3fc' }
+];
+
+// 20 Clasher mit Seltenheit (rare, superRare, epic, mythic, legendary), eigenem Angriff & eigener Super
 const CLASHERS = [
-  { id: 'volt',   name: 'VOLT',   archetype: 'volt',   atkType: 'fan',    superType: 'nova_storm', role: 'Blitz-Fächer • Super: Blitzsturm',    color: '#38bdf8', accent: '#ffd000', shot: '#7dd3fc', speed: 245, hp: 2600, dmg: 340, range: 245, cone: 0.56, spread: 0.34, pellets: 3, reload: 1050, cd: 230, unlock: 'free', cost: 0 },
-  { id: 'shelly', name: 'SHELLY', archetype: 'shelly', atkType: 'shotgun',superType: 'blast_wave', role: 'Schrot-Kegel • Super: Druckwelle',    color: '#a855f7', accent: '#facc15', shot: '#e9d5ff', speed: 240, hp: 2950, dmg: 320, range: 215, cone: 0.72, spread: 0.54, pellets: 5, reload: 1200, cd: 290, unlock: 'core', cost: 480 },
-  { id: 'draco',  name: 'DRACO',  archetype: 'draco',  atkType: 'lance',  superType: 'flame_breath',role: 'Drachen-Lanze • Super: Flammenstoß', color: '#ef4444', accent: '#fbbf24', shot: '#fca5a5', speed: 220, hp: 3850, dmg: 490, range: 220, cone: 0.52, spread: 0.24, pellets: 2, reload: 1250, cd: 330, unlock: 'gem',  cost: 140 },
-  { id: 'pulse',  name: 'PULSE',  archetype: 'sniper', atkType: 'heavy',  superType: 'pierce_shot', role: 'Impuls-Kegel • Super: Durchbruch',   color: '#facc15', accent: '#38bdf8', shot: '#fef08a', speed: 230, hp: 2250, dmg: 640, range: 295, cone: 0.36, spread: 0.04, pellets: 1, reload: 1400, cd: 420, unlock: 'core', cost: 700 },
-  { id: 'titan',  name: 'TITAN',  archetype: 'mecha',  atkType: 'shotgun',superType: 'nova_storm',  role: 'Doppel-Schrot • Super: 360°-Salve',  color: '#fb7185', accent: '#94a3b8', shot: '#fda4af', speed: 195, hp: 4100, dmg: 420, range: 210, cone: 0.68, spread: 0.48, pellets: 4, reload: 1320, cd: 340, unlock: 'core', cost: 920 },
-  { id: 'spark',  name: 'SPARK',  archetype: 'ninja',  atkType: 'twin',   superType: 'dash_burst',  role: 'Doppel-Blitz • Super: Turbo-Sturm',  color: '#22d3ee', accent: '#f43f5e', shot: '#a5f3fc', speed: 285, hp: 2300, dmg: 300, range: 235, cone: 0.54, spread: 0.22, pellets: 2, reload: 950,  cd: 210, unlock: 'core', cost: 1150 },
-  { id: 'blaze',  name: 'BLAZE',  archetype: 'draco',  atkType: 'shotgun',superType: 'flame_breath',role: 'Glut-Kegel • Super: Inferno-Welle',  color: '#f97316', accent: '#fef08a', shot: '#fdba74', speed: 235, hp: 2850, dmg: 310, range: 225, cone: 0.74, spread: 0.56, pellets: 5, reload: 1250, cd: 300, unlock: 'gem',  cost: 185 },
-  { id: 'frost',  name: 'FROST',  archetype: 'sniper', atkType: 'heavy',  superType: 'blast_wave',  role: 'Eis-Kegel • Super: Kryo-Schock',     color: '#60a5fa', accent: '#e0f2fe', shot: '#bfdbfe', speed: 230, hp: 2700, dmg: 470, range: 265, cone: 0.44, spread: 0.12, pellets: 1, reload: 1150, cd: 280, unlock: 'core', cost: 1450 },
-  { id: 'viper',  name: 'VIPER',  archetype: 'ninja',  atkType: 'fan',    superType: 'dash_burst',  role: 'Gift-Fächer • Super: Klingen-Sturm', color: '#4ade80', accent: '#14532d', shot: '#bbf7d0', speed: 265, hp: 2450, dmg: 290, range: 240, cone: 0.58, spread: 0.36, pellets: 3, reload: 980,  cd: 200, unlock: 'core', cost: 1750 },
-  { id: 'nova',   name: 'NOVA',   archetype: 'crown',  atkType: 'heavy',  superType: 'nova_storm',  role: 'Sternen-Impuls • Super: Sternenring',color: '#e879f9', accent: '#fde047', shot: '#f5d0fe', speed: 235, hp: 2650, dmg: 560, range: 260, cone: 0.46, spread: 0.10, pellets: 1, reload: 1250, cd: 310, unlock: 'gem',  cost: 220 },
-  { id: 'rex',    name: 'REX',    archetype: 'draco',  atkType: 'lance',  superType: 'blast_wave',  role: 'Urzeit-Stoß • Super: Beben-Welle',   color: '#dc2626', accent: '#fed7aa', shot: '#fca5a5', speed: 215, hp: 3700, dmg: 520, range: 205, cone: 0.64, spread: 0.38, pellets: 3, reload: 1250, cd: 330, unlock: 'core', cost: 2100 },
-  { id: 'zen',    name: 'ZEN',    archetype: 'crown',  atkType: 'fan',    superType: 'nova_storm',  role: 'Klingen-Fächer • Super: Kreis-Hieb', color: '#34d399', accent: '#fef08a', shot: '#a7f3d0', speed: 255, hp: 2750, dmg: 340, range: 240, cone: 0.60, spread: 0.38, pellets: 3, reload: 1050, cd: 240, unlock: 'core', cost: 2450 },
-  { id: 'bolt',   name: 'BOLT-X', archetype: 'volt',   atkType: 'twin',   superType: 'nova_storm',  role: 'Turbo-Blitz • Super: Volt-Ring',     color: '#0ea5e9', accent: '#38bdf8', shot: '#7dd3fc', speed: 275, hp: 2500, dmg: 380, range: 250, cone: 0.52, spread: 0.24, pellets: 2, reload: 1020, cd: 220, unlock: 'core', cost: 2800 },
-  { id: 'shade',  name: 'SHADE',  archetype: 'shelly', atkType: 'twin',   superType: 'dash_burst',  role: 'Schatten-Salve • Super: Nacht-Sprint',color:'#7c3aed', accent: '#f472b6', shot: '#e9d5ff', speed: 270, hp: 2400, dmg: 430, range: 230, cone: 0.56, spread: 0.28, pellets: 2, reload: 1040, cd: 230, unlock: 'gem',  cost: 260 },
-  { id: 'forge',  name: 'FORGE',  archetype: 'mecha',  atkType: 'lance',  superType: 'blast_wave',  role: 'Hammer-Stoß • Super: Schock-Welle', color: '#d97706', accent: '#fde68a', shot: '#fde68a', speed: 200, hp: 4200, dmg: 610, range: 215, cone: 0.58, spread: 0.26, pellets: 2, reload: 1450, cd: 390, unlock: 'core', cost: 3200 },
-  { id: 'echo',   name: 'ECHO',   archetype: 'ninja',  atkType: 'fan',    superType: 'flame_breath',role: 'Echo-Kegel • Super: Schall-Sturm',   color: '#2dd4bf', accent: '#ccfbf1', shot: '#99f6e4', speed: 250, hp: 2600, dmg: 330, range: 245, cone: 0.62, spread: 0.40, pellets: 3, reload: 1120, cd: 260, unlock: 'core', cost: 3600 },
-  { id: 'flux',   name: 'FLUX',   archetype: 'mecha',  atkType: 'heavy',  superType: 'pierce_shot', role: 'Plasma-Kegel • Super: Kern-Strahl', color: '#ec4899', accent: '#fbcfe8', shot: '#fbcfe8', speed: 240, hp: 2850, dmg: 630, range: 270, cone: 0.42, spread: 0.08, pellets: 1, reload: 1300, cd: 340, unlock: 'gem',  cost: 310 },
-  { id: 'drift',  name: 'DRIFT',  archetype: 'shelly', atkType: 'twin',   superType: 'dash_burst',  role: 'Drift-Salve • Super: Turbo-Fächer', color: '#84cc16', accent: '#fef08a', shot: '#d9f99d', speed: 295, hp: 2350, dmg: 315, range: 235, cone: 0.56, spread: 0.26, pellets: 2, reload: 960,  cd: 200, unlock: 'core', cost: 4100 },
-  { id: 'aegis',  name: 'AEGIS',  archetype: 'crown',  atkType: 'fan',    superType: 'blast_wave',  role: 'Schild-Kegel • Super: Aegis-Beben', color: '#38bdf8', accent: '#ffd000', shot: '#bae6fd', speed: 210, hp: 4300, dmg: 450, range: 225, cone: 0.60, spread: 0.34, pellets: 3, reload: 1300, cd: 320, unlock: 'core', cost: 4700 },
-  { id: 'omega',  name: 'OMEGA',  archetype: 'draco',  atkType: 'fan',    superType: 'flame_breath',role: 'Apex-Kegel • Super: Drachen-Feuer', color: '#fbbf24', accent: '#ef4444', shot: '#fef08a', speed: 270, hp: 3900, dmg: 550, range: 260, cone: 0.66, spread: 0.38, pellets: 3, reload: 1020, cd: 220, unlock: 'gem',  cost: 460 }
+  { id: 'draco',  name: 'DRACO-REITER', rarity: 'rare',      archetype: 'dino_rider', atkType: 'lance',  superType: 'flame_breath', role: 'Drachen-Reiter • Flammen-Lanze',     color: '#4ade80', accent: '#cbd5e1', shot: '#ff9e00', speed: 235, hp: 3850, dmg: 490, range: 225, cone: 0.60, spread: 0.28, pellets: 2, reload: 1200, cd: 310, unlock: 'free', cost: 0 },
+  { id: 'volt',   name: 'VOLT',         rarity: 'rare',      archetype: 'volt',       atkType: 'fan',    superType: 'nova_storm',   role: 'Blitz-Fächer • Super: Blitzsturm',    color: '#38bdf8', accent: '#ffd000', shot: '#7dd3fc', speed: 250, hp: 2700, dmg: 350, range: 245, cone: 0.58, spread: 0.34, pellets: 3, reload: 1050, cd: 230, unlock: 'free', cost: 0 },
+  { id: 'shelly', name: 'SHELLY',       rarity: 'rare',      archetype: 'shelly',     atkType: 'shotgun',superType: 'blast_wave',   role: 'Schrot-Kegel • Super: Druckwelle',    color: '#a855f7', accent: '#facc15', shot: '#e9d5ff', speed: 240, hp: 2950, dmg: 320, range: 215, cone: 0.72, spread: 0.54, pellets: 5, reload: 1200, cd: 290, unlock: 'core', cost: 420 },
+  { id: 'frost',  name: 'FROST',        rarity: 'superRare', archetype: 'sniper',     atkType: 'heavy',  superType: 'blast_wave',   role: 'Eis-Kegel • Super: Kryo-Schock',     color: '#60a5fa', accent: '#e0f2fe', shot: '#bfdbfe', speed: 235, hp: 2750, dmg: 480, range: 265, cone: 0.46, spread: 0.12, pellets: 1, reload: 1150, cd: 280, unlock: 'core', cost: 650 },
+  { id: 'spark',  name: 'SPARK',        rarity: 'superRare', archetype: 'ninja',      atkType: 'twin',   superType: 'dash_burst',   role: 'Doppel-Blitz • Super: Turbo-Sturm',  color: '#22d3ee', accent: '#f43f5e', shot: '#a5f3fc', speed: 285, hp: 2350, dmg: 310, range: 235, cone: 0.56, spread: 0.22, pellets: 2, reload: 950,  cd: 210, unlock: 'core', cost: 780 },
+  { id: 'blaze',  name: 'BLAZE-DINO',   rarity: 'superRare', archetype: 'dino_rider', atkType: 'shotgun',superType: 'flame_breath', role: 'Glut-Reiter • Super: Inferno-Welle',  color: '#f97316', accent: '#fef08a', shot: '#fdba74', speed: 235, hp: 3100, dmg: 330, range: 225, cone: 0.74, spread: 0.56, pellets: 5, reload: 1220, cd: 290, unlock: 'gem',  cost: 120 },
+  { id: 'viper',  name: 'VIPER',        rarity: 'epic',      archetype: 'ninja',      atkType: 'fan',    superType: 'dash_burst',   role: 'Gift-Fächer • Super: Klingen-Sturm', color: '#22c55e', accent: '#fef08a', shot: '#bbf7d0', speed: 265, hp: 2500, dmg: 300, range: 240, cone: 0.58, spread: 0.36, pellets: 3, reload: 980,  cd: 200, unlock: 'core', cost: 1150 },
+  { id: 'pulse',  name: 'PULSE',        rarity: 'epic',      archetype: 'sniper',     atkType: 'heavy',  superType: 'pierce_shot',  role: 'Impuls-Kegel • Super: Durchbruch',   color: '#facc15', accent: '#38bdf8', shot: '#fef08a', speed: 235, hp: 2350, dmg: 650, range: 290, cone: 0.38, spread: 0.05, pellets: 1, reload: 1350, cd: 390, unlock: 'core', cost: 1350 },
+  { id: 'titan',  name: 'TITAN',        rarity: 'epic',      archetype: 'mecha',      atkType: 'shotgun',superType: 'nova_storm',   role: 'Doppel-Schrot • Super: 360°-Salve',  color: '#fb7185', accent: '#94a3b8', shot: '#fda4af', speed: 205, hp: 4150, dmg: 430, range: 215, cone: 0.68, spread: 0.48, pellets: 4, reload: 1300, cd: 330, unlock: 'gem',  cost: 170 },
+  { id: 'zen',    name: 'ZEN',          rarity: 'epic',      archetype: 'crown',      atkType: 'fan',    superType: 'nova_storm',   role: 'Klingen-Fächer • Super: Kreis-Hieb', color: '#34d399', accent: '#fef08a', shot: '#a7f3d0', speed: 255, hp: 2750, dmg: 345, range: 240, cone: 0.60, spread: 0.38, pellets: 3, reload: 1050, cd: 240, unlock: 'core', cost: 1650 },
+  { id: 'nova',   name: 'NOVA',         rarity: 'mythic',    archetype: 'crown',      atkType: 'heavy',  superType: 'nova_storm',   role: 'Sternen-Impuls • Super: Sternenring',color: '#e879f9', accent: '#fde047', shot: '#f5d0fe', speed: 240, hp: 2750, dmg: 575, range: 260, cone: 0.48, spread: 0.10, pellets: 1, reload: 1220, cd: 300, unlock: 'gem',  cost: 220 },
+  { id: 'rex',    name: 'REX-RIDER',    rarity: 'mythic',    archetype: 'dino_rider', atkType: 'lance',  superType: 'blast_wave',   role: 'Urzeit-Reiter • Super: Beben-Welle', color: '#ef4444', accent: '#fde047', shot: '#fca5a5', speed: 225, hp: 3950, dmg: 540, range: 215, cone: 0.64, spread: 0.38, pellets: 3, reload: 1200, cd: 310, unlock: 'core', cost: 2200 },
+  { id: 'bolt',   name: 'BOLT-X',       rarity: 'mythic',    archetype: 'volt',       atkType: 'twin',   superType: 'nova_storm',   role: 'Turbo-Blitz • Super: Volt-Ring',     color: '#0ea5e9', accent: '#fde047', shot: '#7dd3fc', speed: 275, hp: 2550, dmg: 390, range: 250, cone: 0.54, spread: 0.24, pellets: 2, reload: 1020, cd: 220, unlock: 'core', cost: 2550 },
+  { id: 'shade',  name: 'SHADE',        rarity: 'mythic',    archetype: 'shelly',     atkType: 'twin',   superType: 'dash_burst',   role: 'Schatten-Salve • Super: Nacht-Sprint',color:'#8b5cf6', accent: '#f472b6', shot: '#e9d5ff', speed: 270, hp: 2450, dmg: 440, range: 230, cone: 0.56, spread: 0.28, pellets: 2, reload: 1040, cd: 230, unlock: 'gem',  cost: 260 },
+  { id: 'forge',  name: 'FORGE',        rarity: 'mythic',    archetype: 'mecha',      atkType: 'lance',  superType: 'blast_wave',   role: 'Hammer-Stoß • Super: Schock-Welle', color: '#f59e0b', accent: '#fef08a', shot: '#fde68a', speed: 205, hp: 4250, dmg: 620, range: 215, cone: 0.58, spread: 0.26, pellets: 2, reload: 1400, cd: 370, unlock: 'core', cost: 2950 },
+  { id: 'echo',   name: 'ECHO',         rarity: 'legendary', archetype: 'ninja',      atkType: 'fan',    superType: 'flame_breath', role: 'Echo-Kegel • Super: Schall-Sturm',   color: '#2dd4bf', accent: '#ffd000', shot: '#99f6e4', speed: 260, hp: 2750, dmg: 360, range: 250, cone: 0.62, spread: 0.40, pellets: 3, reload: 1080, cd: 250, unlock: 'core', cost: 3400 },
+  { id: 'flux',   name: 'FLUX',         rarity: 'legendary', archetype: 'mecha',      atkType: 'heavy',  superType: 'pierce_shot',  role: 'Plasma-Kegel • Super: Kern-Strahl', color: '#ec4899', accent: '#ffd000', shot: '#fbcfe8', speed: 245, hp: 2950, dmg: 650, range: 270, cone: 0.44, spread: 0.08, pellets: 1, reload: 1260, cd: 330, unlock: 'gem',  cost: 320 },
+  { id: 'drift',  name: 'DRIFT',        rarity: 'legendary', archetype: 'shelly',     atkType: 'twin',   superType: 'dash_burst',   role: 'Drift-Salve • Super: Turbo-Fächer', color: '#a3e635', accent: '#ffd000', shot: '#d9f99d', speed: 295, hp: 2450, dmg: 340, range: 240, cone: 0.56, spread: 0.26, pellets: 2, reload: 960,  cd: 200, unlock: 'core', cost: 3800 },
+  { id: 'aegis',  name: 'AEGIS',        rarity: 'legendary', archetype: 'crown',      atkType: 'fan',    superType: 'blast_wave',   role: 'Schild-Kegel • Super: Aegis-Beben', color: '#38bdf8', accent: '#ffd000', shot: '#bae6fd', speed: 220, hp: 4400, dmg: 470, range: 230, cone: 0.60, spread: 0.34, pellets: 3, reload: 1260, cd: 310, unlock: 'core', cost: 4200 },
+  { id: 'omega',  name: 'OMEGA-REX',    rarity: 'legendary', archetype: 'dino_rider', atkType: 'fan',    superType: 'flame_breath', role: 'Apex-Reiter • Super: Drachen-Feuer', color: '#ffd000', accent: '#ef4444', shot: '#fef08a', speed: 275, hp: 4100, dmg: 580, range: 265, cone: 0.66, spread: 0.38, pellets: 3, reload: 1000, cd: 220, unlock: 'gem',  cost: 420 }
 ];
 
 function getDesigns(c) {
   return [
-    { id: 'classic', style: c.archetype, name: 'Original-Look', color: c.color,   accent: c.accent, shot: c.shot,    cost: 0 },
-    { id: 'cyber',   style: 'ninja',     name: 'Cyber-Shadow',  color: '#00f5d4', accent: '#f43f5e', shot: '#00bbf9', cost: 95 },
-    { id: 'inferno', style: 'draco',     name: 'Drachen-Feuer', color: '#ff5400', accent: '#ffd000', shot: '#ffbd00', cost: 165 },
-    { id: 'mecha',   style: 'mecha',     name: 'Titan-Mecha',   color: '#94a3b8', accent: '#38bdf8', shot: '#38bdf8', cost: 240 }
+    { id: 'classic', style: c.archetype,  name: 'Original-Look', color: c.color,   accent: c.accent, shot: c.shot,    cost: 0 },
+    { id: 'dino',    style: 'dino_rider', name: 'Dino-Reiter',   color: '#4ade80', accent: '#ffd000', shot: '#ff9e00', cost: 110 },
+    { id: 'cyber',   style: 'ninja',      name: 'Cyber-Shadow',  color: '#00f5d4', accent: '#f43f5e', shot: '#00bbf9', cost: 150 },
+    { id: 'mecha',   style: 'mecha',      name: 'Titan-Mecha',   color: '#94a3b8', accent: '#38bdf8', shot: '#38bdf8', cost: 220 }
   ];
 }
 
 const VOLT_PASS_TIERS = [
-  { tier: 1,  req: 250,  rewardText: '+160 ⚡ Kerne',      cores: 160,  gems: 0,   pts: 20 },
-  { tier: 2,  req: 600,  rewardText: '+20 💎 Gems',        cores: 0,    gems: 20,  pts: 30 },
-  { tier: 3,  req: 1100, rewardText: '+260 ⚡ Kerne',      cores: 260,  gems: 0,   pts: 45 },
-  { tier: 4,  req: 1750, rewardText: '+35 💎 Gems',        cores: 0,    gems: 35,  pts: 60 },
-  { tier: 5,  req: 2550, rewardText: '+420 ⚡ & +25 💎',   cores: 420,  gems: 25,  pts: 75 },
-  { tier: 6,  req: 3500, rewardText: '+50 💎 Gems',        cores: 0,    gems: 50,  pts: 95 },
-  { tier: 7,  req: 4600, rewardText: '+650 ⚡ Kerne',      cores: 650,  gems: 0,   pts: 115 },
-  { tier: 8,  req: 5900, rewardText: '+75 💎 Gems',        cores: 0,    gems: 75,  pts: 140 },
-  { tier: 9,  req: 7400, rewardText: '+950 ⚡ & +50 💎',   cores: 950,  gems: 50,  pts: 175 },
-  { tier: 10, req: 9200, rewardText: '+150 💎 Saison-Pack',cores: 1300, gems: 150, pts: 240 }
+  { tier: 1,  req: 200,  label: '160 ⚡',   rewardText: '+160 ⚡ Kerne',    cores: 160,  gems: 0,   pts: 20,  icon: '⚡' },
+  { tier: 2,  req: 500,  label: '25 💎',    rewardText: '+25 💎 Gems',      cores: 0,    gems: 25,  pts: 30,  icon: '💎' },
+  { tier: 3,  req: 950,  label: '280 ⚡',   rewardText: '+280 ⚡ Kerne',    cores: 280,  gems: 0,   pts: 45,  icon: '⚡' },
+  { tier: 4,  req: 1500, label: '35 💎',    rewardText: '+35 💎 Gems',      cores: 0,    gems: 35,  pts: 60,  icon: '💎' },
+  { tier: 5,  req: 2200, label: '450 ⚡',   rewardText: '+450 ⚡ & +25 💎', cores: 450,  gems: 25,  pts: 75,  icon: '🎟️' },
+  { tier: 6,  req: 3100, label: '55 💎',    rewardText: '+55 💎 Gems',      cores: 0,    gems: 55,  pts: 95,  icon: '💎' },
+  { tier: 7,  req: 4200, label: '700 ⚡',   rewardText: '+700 ⚡ Kerne',    cores: 700,  gems: 0,   pts: 115, icon: '⚡' },
+  { tier: 8,  req: 5500, label: '80 💎',    rewardText: '+80 💎 Gems',      cores: 0,    gems: 80,  pts: 140, icon: '💎' },
+  { tier: 9,  req: 7100, label: '1000 ⚡',  rewardText: '+1000 ⚡ & +50 💎',cores: 1000, gems: 50,  pts: 175, icon: '🎟️' },
+  { tier: 10, req: 9200, label: '150 💎',   rewardText: '+150 💎 & 1400 ⚡',cores: 1400, gems: 150, pts: 240, icon: '👑' }
 ];
 
-const SHOP_OFFERS = [
-  { id: 'box_small', name: 'KLEINE BOX',     desc: '+140 ⚡ Kerne & +15 🔋', currency: 'gem',  cost: 25,  giveCores: 140, giveGems: 0, givePts: 15 },
-  { id: 'box_mega',  name: 'MEGA-BOX',       desc: '+520 ⚡ Kerne & +60 🔋', currency: 'gem',  cost: 75,  giveCores: 520, giveGems: 0, givePts: 60 },
-  { id: 'pwr_pack',  name: 'SCHADENS-PAKET', desc: '+120 🔋 Power-Punkte',   currency: 'core', cost: 340, giveCores: 0,   giveGems: 0, givePts: 120 }
+const QUEST_DEFS = [
+  { id: 'q_kills',   title: 'Besiege 5 Gegner in Matches', target: 5,  key: 'totalKills',   rewardCores: 220, rewardGems: 15, rewardXp: 180 },
+  { id: 'q_sockets', title: 'Stecke 8-mal in Steckdosen',   target: 8,  key: 'socketEnters', rewardCores: 180, rewardGems: 10, rewardXp: 150 },
+  { id: 'q_matches', title: 'Spiele 3 Matches zu Ende',     target: 3,  key: 'matchesPlayed',rewardCores: 250, rewardGems: 20, rewardXp: 200 }
 ];
+
+// Sound-Effekte über Web Audio API (keine externen Dateien nötig)
+let soundEnabled = true;
+let audioCtx = null;
+function playSfx(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'shoot') {
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
+      gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === 'hit') {
+      osc.type = 'square'; osc.frequency.setValueAtTime(240, now); osc.frequency.exponentialRampToValueAtTime(95, now + 0.07);
+      gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
+    } else if (type === 'super') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.24);
+      gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.24);
+    } else if (type === 'ko') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(660, now + 0.07);
+      gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+  } catch {}
+}
 
 function createFreshAccount(username, password) {
-  const unlocked = { volt: true };
+  const unlocked = { draco: true };
   const levels = {};
   const trophies = {};
-  const ownedDesigns = { volt: ['classic'] };
-  const equippedDesign = { volt: 'classic' };
+  const mastery = {};
+  const ownedDesigns = { draco: ['classic', 'dino'] };
+  const equippedDesign = { draco: 'classic' };
 
   CLASHERS.forEach(c => {
     levels[c.id] = 1;
-    trophies[c.id] = c.id === 'volt' ? 30 : 0;
+    mastery[c.id] = 1;
+    trophies[c.id] = c.id === 'draco' ? 30 : 0;
     if (c.unlock === 'free') {
       unlocked[c.id] = true;
-      ownedDesigns[c.id] = ['classic'];
-      equippedDesign[c.id] = 'classic';
+      if (!ownedDesigns[c.id]) ownedDesigns[c.id] = ['classic'];
+      if (!equippedDesign[c.id]) equippedDesign[c.id] = 'classic';
     }
   });
 
   return {
     username, password,
-    cores: 120, gems: 20, powerPts: 15,
-    passXp: 0, claimedPass: [], selectedId: 'volt',
-    unlocked, levels, trophies, ownedDesigns, equippedDesign,
+    cores: 260, gems: 45, powerPts: 30,
+    passXp: 80, claimedPass: [], claimedQuests: [],
+    selectedId: 'draco', selectedMapId: 'neon',
+    unlocked, levels, trophies, mastery, ownedDesigns, equippedDesign,
+    stats: { totalKills: 0, bestKills: 0, matchesPlayed: 0, socketEnters: 0 },
     friends: [
       { name: 'VoltBot', online: true },
-      { name: 'DracoFan', online: true }
+      { name: 'DinoKing', online: true }
     ],
     chats: {
       VoltBot: [{ from: 'VoltBot', text: 'In den Steckdosen-Zonen bist du für Bots unsichtbar!' }],
-      DracoFan: [{ from: 'DracoFan', text: 'Nach 4 Schüssen/Treffern ist deine Super voll!' }]
+      DinoKing: [{ from: 'DinoKing', text: 'Nach 4 Schüssen/Treffern ist deine Super voll!' }]
     }
   };
 }
@@ -863,7 +1232,8 @@ function registerAccountWith(u, p) {
   if (u.length < 2) { msg.textContent = 'Bitte einen Namen mit mindestens 2 Zeichen eingeben.'; return; }
   if (p.length < 4) { msg.textContent = 'Bitte ein Passwort mit mindestens 4 Zeichen wählen.'; return; }
   if (deviceStore.accounts.some(a => a.username.toLowerCase() === u.toLowerCase())) {
-    msg.textContent = 'Dieser Name existiert bereits.'; return;
+    msg.textContent = 'Dieser Name ist bereits vergeben (keine doppelten Namen erlaubt)!';
+    return;
   }
   const newAcc = createFreshAccount(u, p);
   deviceStore.accounts.push(newAcc);
@@ -874,7 +1244,11 @@ function registerAccountWith(u, p) {
 }
 
 document.getElementById('btn-register').onclick = () => registerAccountWith(document.getElementById('auth-user').value.trim(), document.getElementById('auth-pass').value);
-document.getElementById('btn-quick-acc').onclick = () => registerAccountWith(`VoltPlayer${deviceStore.accounts.length + 1}`, '1234');
+document.getElementById('btn-quick-acc').onclick = () => {
+  let num = 1;
+  while (deviceStore.accounts.some(a => a.username.toLowerCase() === `voltplayer${num}`)) num++;
+  registerAccountWith(`VoltPlayer${num}`, '1234');
+};
 document.getElementById('btn-login').onclick = () => {
   const u = document.getElementById('auth-user').value.trim();
   const p = document.getElementById('auth-pass').value;
@@ -900,127 +1274,127 @@ document.getElementById('logout-btn').onclick = () => {
   renderAuthScreen();
 };
 
+document.getElementById('sound-toggle-btn').onclick = () => {
+  soundEnabled = !soundEnabled;
+  document.getElementById('sound-toggle-btn').textContent = soundEnabled ? '🔊 TON: AN' : '🔇 TON: AUS';
+};
+
 function enterLobby() {
   document.getElementById('auth-screen').classList.add('hidden');
   document.getElementById('lobby').classList.remove('hidden');
   renderLobby();
 }
 
-function drawClasherCharacter(ctx, cx, cy, scale, color, accent, shotColor, archetype, angle = 0) {
+// Detailliertes Zeichnen inspiriert vom 1. Bild (Drachen-/Dino-Reiter, Helm, Maske, Schal, Waffen)
+function drawClasherCharacter(ctx, cx, cy, scale, color, accent, shotColor, style, angle = 0) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
 
+  // Schatten
   ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
   ctx.beginPath();
-  ctx.ellipse(0, 33, 25, 8.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 34, 26, 8.5, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  if (archetype === 'shelly' || archetype === 'draco') {
-    ctx.fillStyle = accent;
+  if (style === 'dino_rider') {
+    // Grüner Dino-Körper unten mit rotem Auge & Horn
+    ctx.fillStyle = '#4ade80';
     ctx.beginPath();
-    ctx.moveTo(-16, -2); ctx.lineTo(-27, 22); ctx.lineTo(-10, 18);
-    ctx.closePath(); ctx.fill();
+    ctx.moveTo(-22, 16); ctx.lineTo(-10, 6); ctx.lineTo(14, 6); ctx.lineTo(25, 13);
+    ctx.lineTo(25, 25); ctx.lineTo(14, 27); ctx.lineTo(-14, 27); ctx.lineTo(-24, 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#14532d'; ctx.lineWidth = 2; ctx.stroke();
+
+    // Dino-Füße
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath(); ctx.roundRect(-14, 25, 11, 8, 3); ctx.roundRect(6, 25, 11, 8, 3); ctx.fill();
+
+    // Dino-Rückenstacheln & Horn
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.moveTo(-6, 6); ctx.lineTo(-3, -1); ctx.lineTo(1, 6);
+    ctx.moveTo(4, 6); ctx.lineTo(7, -1); ctx.lineTo(10, 6);
+    ctx.moveTo(15, 7); ctx.lineTo(19, 1); ctx.lineTo(22, 8);
+    ctx.fill();
+
+    // Rotes Dino-Auge
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.arc(14, 13, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(15, 12, 1.1, 0, Math.PI * 2); ctx.fill();
+
+    // Reiter oben drauf (roter Schal + dunkle Rüstung + Drachenhelm)
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.moveTo(-14, 4); ctx.lineTo(-22, 16); ctx.lineTo(-8, 12); ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.roundRect(-12, -8, 24, 17, 6); ctx.fill();
+
+    // Silberner Drachenhelm mit Hörnern & dunkler Maske
+    ctx.fillStyle = accent || '#cbd5e1';
+    ctx.beginPath();
+    ctx.moveTo(-14, -14); ctx.lineTo(-18, -32); ctx.lineTo(-5, -24);
+    ctx.lineTo(0, -37); ctx.lineTo(6, -24); ctx.lineTo(16, -28); ctx.lineTo(13, -12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.8; ctx.stroke();
+
+    // Dunkle Augenmaske + Zunge
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.roundRect(-11, -22, 22, 8, 3); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(-5, -18, 2.2, 0, Math.PI * 2); ctx.arc(5, -18, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.roundRect(-2, -13, 6, 7, 2); ctx.fill();
+
+    ctx.restore();
+    return;
   }
 
-  const bodyGrad = ctx.createLinearGradient(-18, -8, 18, 25);
+  // Standard- / Spezial-Kämpfer
+  const bodyGrad = ctx.createLinearGradient(-16, -8, 16, 25);
   bodyGrad.addColorStop(0, '#ffffff');
-  bodyGrad.addColorStop(0.2, color);
+  bodyGrad.addColorStop(0.22, color);
   bodyGrad.addColorStop(1, '#081229');
 
   ctx.fillStyle = bodyGrad;
-  ctx.beginPath();
-  ctx.roundRect(-16, -4, 32, 28, 9);
-  ctx.fill();
-  ctx.lineWidth = 2.2;
-  ctx.strokeStyle = 'rgba(255,255,255,0.88)';
-  ctx.stroke();
-
-  if (archetype === 'shelly') {
-    ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(14, -4); ctx.lineTo(0, 8); ctx.closePath(); ctx.fill();
-  } else if (archetype === 'draco') {
-    ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(0, 14); ctx.lineTo(10, 0); ctx.closePath(); ctx.fill();
-  } else if (archetype === 'mecha') {
-    ctx.fillStyle = '#334155';
-    ctx.fillRect(-23, -6, 8, 15); ctx.fillRect(15, -6, 8, 15);
-  } else if (archetype === 'volt') {
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.moveTo(2, -1); ctx.lineTo(-5, 9); ctx.lineTo(0, 9); ctx.lineTo(-3, 18); ctx.lineTo(6, 7); ctx.lineTo(1, 7);
-    ctx.closePath(); ctx.fill();
-  }
+  ctx.beginPath(); ctx.roundRect(-15, -4, 30, 27, 9); ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.88)'; ctx.stroke();
 
   ctx.save();
   ctx.translate(0, 7);
   ctx.rotate(angle);
-  if (archetype === 'shelly') {
-    ctx.fillStyle = '#334155'; ctx.fillRect(8, -4, 24, 8);
-    ctx.fillStyle = accent; ctx.fillRect(12, -2, 8, 4);
-  } else if (archetype === 'draco') {
-    ctx.fillStyle = accent; ctx.fillRect(6, -3, 28, 6);
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.moveTo(34, -6); ctx.lineTo(43, 0); ctx.lineTo(34, 6); ctx.closePath(); ctx.fill();
-  } else if (archetype === 'sniper') {
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(8, -2.5, 32, 5);
-  } else {
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(8, -3.5, 22, 7);
-    ctx.fillStyle = shotColor;
-    ctx.beginPath(); ctx.arc(30, 0, 4.5, 0, Math.PI * 2); ctx.fill();
-  }
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(8, -3.5, 22, 7);
+  ctx.fillStyle = shotColor;
+  ctx.beginPath(); ctx.arc(30, 0, 4.5, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
-  const headGrad = ctx.createRadialGradient(-5, -24, 2, 0, -18, 17);
+  const headGrad = ctx.createRadialGradient(-5, -24, 2, 0, -18, 16);
   headGrad.addColorStop(0, '#ffffff');
   headGrad.addColorStop(0.36, color);
   headGrad.addColorStop(1, '#0b1736');
-
   ctx.fillStyle = headGrad;
-  ctx.beginPath(); ctx.arc(0, -18, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -18, 14.5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
 
-  if (archetype === 'shelly') {
-    ctx.fillStyle = '#581c87';
-    ctx.beginPath(); ctx.arc(-2, -25, 13, Math.PI, Math.PI * 2.05); ctx.fill();
-    ctx.fillStyle = accent; ctx.fillRect(-14, -25, 28, 4);
-  } else if (archetype === 'draco') {
-    ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.moveTo(-12, -28); ctx.lineTo(-22, -42); ctx.lineTo(-5, -32); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(12, -28); ctx.lineTo(22, -42); ctx.lineTo(5, -32); ctx.closePath(); ctx.fill();
-  } else if (archetype === 'sniper') {
-    ctx.fillStyle = accent;
-    ctx.beginPath(); ctx.ellipse(0, -29, 21, 5, 0, 0, Math.PI * 2); ctx.fill();
-  } else if (archetype === 'crown') {
+  if (style === 'crown') {
     ctx.fillStyle = '#ffd000';
     ctx.beginPath();
-    ctx.moveTo(-11, -31); ctx.lineTo(-13, -41); ctx.lineTo(-4, -35);
-    ctx.lineTo(0, -43); ctx.lineTo(4, -35); ctx.lineTo(13, -41); ctx.lineTo(11, -31);
+    ctx.moveTo(-10, -30); ctx.lineTo(-12, -39); ctx.lineTo(-4, -34);
+    ctx.lineTo(0, -41); ctx.lineTo(4, -34); ctx.lineTo(12, -39); ctx.lineTo(10, -30);
     ctx.closePath(); ctx.fill();
-  } else if (archetype === 'ninja') {
-    ctx.fillStyle = accent; ctx.fillRect(-15, -24, 30, 4.5);
-  } else if (archetype === 'volt') {
+  } else if (style === 'ninja') {
+    ctx.fillStyle = accent; ctx.fillRect(-14, -23, 28, 4.5);
+  } else if (style === 'volt') {
     ctx.strokeStyle = accent; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, -33); ctx.lineTo(-4, -40); ctx.lineTo(4, -43); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -32); ctx.lineTo(-4, -39); ctx.lineTo(4, -42); ctx.stroke();
   }
 
-  const vx = Math.cos(angle) * 4;
-  const vy = Math.sin(angle) * 3;
-  if (archetype === 'shelly' || archetype === 'draco' || archetype === 'crown') {
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(-4.5 + vx * 0.45, -18 + vy * 0.45, 3.2, 0, Math.PI * 2);
-    ctx.arc(4.5 + vx * 0.45, -18 + vy * 0.45, 3.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#090d16';
-    ctx.beginPath();
-    ctx.arc(-4 + vx * 0.55, -18 + vy * 0.55, 1.6, 0, Math.PI * 2);
-    ctx.arc(5 + vx * 0.55, -18 + vy * 0.55, 1.6, 0, Math.PI * 2);
-    ctx.fill();
-  } else {
-    ctx.fillStyle = '#071329'; ctx.fillRect(-10 + vx * 0.4, -22 + vy * 0.4, 20, 7);
-    ctx.fillStyle = shotColor; ctx.fillRect(-7 + vx * 0.4, -20 + vy * 0.4, 14, 3);
-  }
+  ctx.fillStyle = '#071329'; ctx.fillRect(-9, -21, 18, 6);
+  ctx.fillStyle = shotColor; ctx.fillRect(-6, -19.5, 12, 3);
 
   ctx.restore();
 }
@@ -1036,12 +1410,15 @@ function getCurrentPassTier() {
 function renderLobby() {
   if (!currentAcc) return;
   const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
+  const rar = RARITY_META[c.rarity] || RARITY_META.rare;
   const lvl = currentAcc.levels[c.id] || 1;
+  const mst = currentAcc.mastery[c.id] || 1;
   const st = scaledStats(c, lvl);
   const des = activeDesign(c);
   const totalT = Object.values(currentAcc.trophies || {}).reduce((a, b) => a + b, 0);
   const cT = currentAcc.trophies[c.id] || 0;
   const rank = 1 + Math.floor(cT / 30);
+  const mapObj = MAPS.find(m => m.id === (currentAcc.selectedMapId || 'neon')) || MAPS[0];
 
   document.getElementById('lob-username').textContent = currentAcc.username.toUpperCase();
   document.getElementById('total-trophies').textContent = totalT;
@@ -1049,12 +1426,18 @@ function renderLobby() {
   document.getElementById('lob-gems').textContent = currentAcc.gems;
   document.getElementById('lob-pts').textContent = currentAcc.powerPts;
 
+  const rBadge = document.getElementById('hero-rarity-badge');
+  rBadge.textContent = rar.label;
+  rBadge.style.background = rar.color;
+
   document.getElementById('hero-rank').textContent = rank;
   document.getElementById('hero-trophies').textContent = cT;
   document.getElementById('hero-title').textContent = `${c.name} • ${des.name}`;
   document.getElementById('hero-lvl').textContent = lvl;
   document.getElementById('hero-dmg').textContent = st.dmg;
   document.getElementById('hero-hp').textContent = st.hp;
+  document.getElementById('hero-mastery').textContent = mst;
+  document.getElementById('map-title').textContent = `MAP: ${mapObj.name} (KLICK = WECHSELN)`;
 
   const pTier = getCurrentPassTier();
   const maxReq = VOLT_PASS_TIERS[VOLT_PASS_TIERS.length - 1].req;
@@ -1066,10 +1449,21 @@ function renderLobby() {
   const hCanvas = document.getElementById('hero-stage-canvas');
   const hCtx = hCanvas.getContext('2d');
   hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
-  drawClasherCharacter(hCtx, hCanvas.width / 2, hCanvas.height / 2 + 8, 1.35, des.color, des.accent, des.shot, des.style, 0.15);
+  drawClasherCharacter(hCtx, hCanvas.width / 2, hCanvas.height / 2 + 6, 1.32, des.color, des.accent, des.shot, des.style, 0.15);
 }
 
+document.getElementById('cycle-map-btn').onclick = () => {
+  if (!currentAcc) return;
+  const idx = MAPS.findIndex(m => m.id === (currentAcc.selectedMapId || 'neon'));
+  currentAcc.selectedMapId = MAPS[(idx + 1) % MAPS.length].id;
+  saveDeviceStore();
+  renderLobby();
+};
+
+// DRAWER & SUB-TABS
 let activeDrawerTab = 'clashers';
+let activeShopCat = 'all';
+let activePassTab = 'rewards';
 let selectedFriendName = null;
 
 function openDrawer(tab) {
@@ -1079,164 +1473,92 @@ function openDrawer(tab) {
   document.getElementById(`tab-${tab}`).classList.add('active');
   document.getElementById('modal-drawer').classList.remove('hidden');
 
-  const isFriends = tab === 'friends';
-  document.getElementById('drawer-standard-view').classList.toggle('hidden', isFriends);
-  document.getElementById('drawer-friends-view').classList.toggle('hidden', !isFriends);
+  document.getElementById('drawer-standard-view').classList.toggle('hidden', tab !== 'clashers');
+  document.getElementById('drawer-shop-view').classList.toggle('hidden', tab !== 'shop');
+  document.getElementById('drawer-pass-view').classList.toggle('hidden', tab !== 'pass');
+  document.getElementById('drawer-friends-view').classList.toggle('hidden', tab !== 'friends');
 
-  if (isFriends) {
+  if (tab === 'clashers') renderClashersDrawer();
+  else if (tab === 'shop') renderShopView();
+  else if (tab === 'pass') renderPassView();
+  else if (tab === 'friends') {
     if (!selectedFriendName && currentAcc.friends.length > 0) selectedFriendName = currentAcc.friends[0].name;
     renderFriendsAndChat();
-  } else {
-    renderStandardDrawer();
   }
 }
 
-function renderStandardDrawer() {
+function renderClashersDrawer() {
   const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
+  const rar = RARITY_META[c.rarity] || RARITY_META.rare;
   const lvl = currentAcc.levels[c.id] || 1;
+  const mst = currentAcc.mastery[c.id] || 1;
   const st = scaledStats(c, lvl);
   const unlocked = Boolean(currentAcc.unlocked[c.id]);
   const upgCost = dmgUpgradeCost(lvl);
   const upgBtn = document.getElementById('drawer-upg-btn');
 
-  if (activeDrawerTab === 'pass') {
-    const curTier = getCurrentPassTier();
-    const nextTier = VOLT_PASS_TIERS.find(t => t.tier === curTier + 1);
-    document.getElementById('drawer-hero-name').textContent = 'VOLT PASS (NUR XP)';
-    document.getElementById('drawer-hero-desc').textContent = 'Kein Gratis-Kram • XP nur durch Matches';
-    document.getElementById('drawer-super-info').textContent = 'Langzeit-Fortschritt über Tage';
-    document.getElementById('drawer-lvl').textContent = `${curTier} / 10`;
-    document.getElementById('drawer-dmg').textContent = `${currentAcc.passXp || 0} XP`;
-    document.getElementById('drawer-hp').textContent = nextTier ? `Nächste ab ${nextTier.req} XP` : 'Maximalstufe';
-    upgBtn.textContent = 'SPIELE MATCHES FÜR XP';
+  document.getElementById('drawer-hero-name').textContent = c.name;
+  const rTag = document.getElementById('drawer-rarity-tag');
+  rTag.textContent = rar.label;
+  rTag.style.color = rar.color;
+
+  document.getElementById('drawer-hero-desc').textContent = c.role;
+  document.getElementById('drawer-super-info').textContent = `Super (4 Schüsse): ${c.superType.toUpperCase()}`;
+  document.getElementById('drawer-gadget-info').textContent = 'Gadget: +900 Schild (1x/Match)';
+  document.getElementById('drawer-lvl').textContent = lvl;
+  document.getElementById('drawer-mastery').textContent = mst;
+  document.getElementById('drawer-dmg').textContent = st.dmg;
+  document.getElementById('drawer-hp').textContent = st.hp;
+
+  if (!unlocked) {
+    upgBtn.textContent = 'NICHT FREIGESCHALTET';
     upgBtn.disabled = true;
   } else {
-    document.getElementById('drawer-hero-name').textContent = c.name;
-    document.getElementById('drawer-hero-desc').textContent = c.role;
-    document.getElementById('drawer-super-info').textContent = `Super nach 4 Schüssen/Treffern: ${c.superType.toUpperCase()}`;
-    document.getElementById('drawer-lvl').textContent = lvl;
-    document.getElementById('drawer-dmg').textContent = st.dmg;
-    document.getElementById('drawer-hp').textContent = st.hp;
-    if (!unlocked) {
-      upgBtn.textContent = 'NICHT FREIGESCHALTET';
-      upgBtn.disabled = true;
-    } else {
-      upgBtn.textContent = `SCHADEN + (⚡ ${upgCost})`;
-      upgBtn.disabled = currentAcc.cores < upgCost;
-    }
+    upgBtn.textContent = `SCHADEN + (⚡ ${upgCost})`;
+    upgBtn.disabled = currentAcc.cores < upgCost;
   }
 
   const grid = document.getElementById('drawer-grid');
   grid.innerHTML = '';
 
-  if (activeDrawerTab === 'clashers') {
-    CLASHERS.forEach((item, idx) => {
-      const ok = Boolean(currentAcc.unlocked[item.id]);
-      const card = document.createElement('div');
-      card.className = `slot-card ${item.id === c.id ? 'active' : ''} ${ok ? '' : 'locked'}`;
-      let tag = `LVL ${currentAcc.levels[item.id] || 1} • 🏆 ${currentAcc.trophies[item.id] || 0}`;
-      if (!ok) tag = item.unlock === 'gem' ? `💎 ${item.cost} GEMS` : `⚡ ${item.cost} KERNE`;
-      card.innerHTML = `
-        <div class="slot-head"><span>${idx + 1}. ${item.name}</span><span class="dot" style="background:${item.color}"></span></div>
-        <div class="slot-sub">${tag}</div>
-      `;
-      card.onclick = () => {
-        if (isPortrait) return;
-        if (ok) {
-          currentAcc.selectedId = item.id;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        } else if (item.unlock === 'gem' && currentAcc.gems >= item.cost) {
-          currentAcc.gems -= item.cost; currentAcc.unlocked[item.id] = true;
-          currentAcc.ownedDesigns[item.id] = ['classic']; currentAcc.equippedDesign[item.id] = 'classic';
-          currentAcc.selectedId = item.id;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        } else if (item.unlock === 'core' && currentAcc.cores >= item.cost) {
-          currentAcc.cores -= item.cost; currentAcc.unlocked[item.id] = true;
-          currentAcc.ownedDesigns[item.id] = ['classic']; currentAcc.equippedDesign[item.id] = 'classic';
-          currentAcc.selectedId = item.id;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        } else {
-          currentAcc.selectedId = item.id;
-          renderStandardDrawer(); renderLobby();
-        }
-      };
-      grid.appendChild(card);
-    });
-  } else if (activeDrawerTab === 'shop') {
-    SHOP_OFFERS.forEach(off => {
-      const card = document.createElement('div');
-      card.className = 'slot-card';
-      const priceTag = off.currency === 'gem' ? `💎 ${off.cost} GEMS` : `⚡ ${off.cost} KERNE`;
-      card.innerHTML = `
-        <div class="slot-head"><span>📦 ${off.name}</span><span>${priceTag}</span></div>
-        <div class="slot-sub">${off.desc}</div>
-      `;
-      card.onclick = () => {
-        if (isPortrait) return;
-        if (off.currency === 'gem' && currentAcc.gems >= off.cost) {
-          currentAcc.gems -= off.cost; currentAcc.cores += off.giveCores; currentAcc.powerPts += off.givePts;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        } else if (off.currency === 'core' && currentAcc.cores >= off.cost) {
-          currentAcc.cores -= off.cost; currentAcc.powerPts += off.givePts;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        }
-      };
-      grid.appendChild(card);
-    });
-
-    const designs = getDesigns(c);
-    const owned = currentAcc.ownedDesigns[c.id] || ['classic'];
-    const eq = currentAcc.equippedDesign[c.id] || 'classic';
-    designs.forEach(d => {
-      const has = owned.includes(d.id);
-      const isEq = eq === d.id;
-      const card = document.createElement('div');
-      card.className = `slot-card ${isEq ? 'active' : ''} ${has ? '' : 'locked'}`;
-      const status = isEq ? 'AUSGERÜSTET' : has ? 'ANLEGEN' : `💎 ${d.cost} GEMS`;
-      card.innerHTML = `
-        <div class="slot-head"><span>${d.name}</span><span class="dot" style="background:${d.color}"></span></div>
-        <div class="slot-sub">${c.name} • ${status}</div>
-      `;
-      card.onclick = () => {
-        if (isPortrait || !unlocked) return;
-        if (has) {
-          currentAcc.equippedDesign[c.id] = d.id;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        } else if (currentAcc.gems >= d.cost) {
-          currentAcc.gems -= d.cost;
-          if (!currentAcc.ownedDesigns[c.id]) currentAcc.ownedDesigns[c.id] = ['classic'];
-          currentAcc.ownedDesigns[c.id].push(d.id);
-          currentAcc.equippedDesign[c.id] = d.id;
-          saveDeviceStore(); renderStandardDrawer(); renderLobby();
-        }
-      };
-      grid.appendChild(card);
-    });
-  } else if (activeDrawerTab === 'pass') {
-    VOLT_PASS_TIERS.forEach(p => {
-      const reached = (currentAcc.passXp || 0) >= p.req;
-      const claimed = (currentAcc.claimedPass || []).includes(p.tier);
-      const card = document.createElement('div');
-      card.className = `slot-card ${claimed ? 'active' : reached ? 'ready' : 'locked'}`;
-      const btnText = claimed ? '✓ ABGEHOLT' : reached ? 'FREIGESCHALTET • ABHOLEN' : `BENÖTIGT ${p.req} XP`;
-      card.innerHTML = `
-        <div class="slot-head"><span>STUFE ${p.tier}</span><span>${p.rewardText}</span></div>
-        <div class="slot-sub">${btnText}</div>
-      `;
-      card.onclick = () => {
-        if (isPortrait || !reached || claimed) return;
-        if (!currentAcc.claimedPass) currentAcc.claimedPass = [];
-        currentAcc.claimedPass.push(p.tier);
-        currentAcc.cores += p.cores; currentAcc.gems += p.gems; currentAcc.powerPts += p.pts;
-        saveDeviceStore(); renderStandardDrawer(); renderLobby();
-      };
-      grid.appendChild(card);
-    });
-  }
+  CLASHERS.forEach((item, idx) => {
+    const rMeta = RARITY_META[item.rarity] || RARITY_META.rare;
+    const ok = Boolean(currentAcc.unlocked[item.id]);
+    const card = document.createElement('div');
+    card.className = `slot-card ${item.id === c.id ? 'active' : ''} ${ok ? '' : 'locked'}`;
+    card.style.borderColor = item.id === c.id ? '#ffd000' : rMeta.color;
+    let tag = `<span style="color:${rMeta.color};font-weight:900;">${rMeta.label}</span> • LVL ${currentAcc.levels[item.id] || 1}`;
+    if (!ok) tag = `<span style="color:${rMeta.color};font-weight:900;">${rMeta.label}</span> • ` + (item.unlock === 'gem' ? `💎 ${item.cost}` : `⚡ ${item.cost}`);
+    card.innerHTML = `
+      <div class="slot-head"><span>${idx + 1}. ${item.name}</span><span class="dot" style="background:${item.color}"></span></div>
+      <div class="slot-sub">${tag}</div>
+    `;
+    card.onclick = () => {
+      if (isPortrait) return;
+      if (ok) {
+        currentAcc.selectedId = item.id;
+        saveDeviceStore(); renderClashersDrawer(); renderLobby();
+      } else if (item.unlock === 'gem' && currentAcc.gems >= item.cost) {
+        currentAcc.gems -= item.cost; currentAcc.unlocked[item.id] = true;
+        currentAcc.ownedDesigns[item.id] = ['classic']; currentAcc.equippedDesign[item.id] = 'classic';
+        currentAcc.selectedId = item.id;
+        saveDeviceStore(); renderClashersDrawer(); renderLobby();
+      } else if (item.unlock === 'core' && currentAcc.cores >= item.cost) {
+        currentAcc.cores -= item.cost; currentAcc.unlocked[item.id] = true;
+        currentAcc.ownedDesigns[item.id] = ['classic']; currentAcc.equippedDesign[item.id] = 'classic';
+        currentAcc.selectedId = item.id;
+        saveDeviceStore(); renderClashersDrawer(); renderLobby();
+      } else {
+        currentAcc.selectedId = item.id;
+        renderClashersDrawer(); renderLobby();
+      }
+    };
+    grid.appendChild(card);
+  });
 }
 
 document.getElementById('drawer-upg-btn').onclick = () => {
-  if (isPortrait || !currentAcc || activeDrawerTab === 'pass') return;
+  if (isPortrait || !currentAcc) return;
   const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
   if (!currentAcc.unlocked[c.id]) return;
   const lvl = currentAcc.levels[c.id] || 1;
@@ -1244,11 +1566,205 @@ document.getElementById('drawer-upg-btn').onclick = () => {
   if (currentAcc.cores >= cost) {
     currentAcc.cores -= cost;
     currentAcc.levels[c.id] = lvl + 1;
-    saveDeviceStore(); renderStandardDrawer(); renderLobby();
+    saveDeviceStore(); renderClashersDrawer(); renderLobby();
   }
 };
 
+// SHOP VIEW (Bild 2 Layout mit Canvas-Icons)
+function drawBoxIcon(ctx, cx, cy, isMega, color = '#2563eb') {
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.roundRect(-20, -14, 40, 32, 7); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = isMega ? '#ef4444' : '#38bdf8';
+  ctx.beginPath(); ctx.roundRect(-22, -20, 44, 11, 5); ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#ffd000';
+  ctx.beginPath(); ctx.arc(0, -4, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function renderShopView() {
+  const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
+  const des = activeDesign(c);
+  drawBoxIcon(document.getElementById('shop-special-canvas').getContext('2d'), 45, 38, true, '#2563eb');
+  drawClasherCharacter(document.getElementById('shop-side-canvas').getContext('2d'), 44, 42, 0.85, des.color, des.accent, des.shot, des.style, 0.2);
+
+  const lockedClasher = CLASHERS.find(x => !currentAcc.unlocked[x.id]);
+  document.getElementById('shop-side-title').textContent = lockedClasher ? lockedClasher.name : 'ALLES OFFEN';
+  document.getElementById('shop-side-price').textContent = lockedClasher ? (lockedClasher.unlock === 'gem' ? `💎 ${lockedClasher.cost}` : `⚡ ${lockedClasher.cost}`) : 'MAX';
+
+  document.getElementById('shop-special-offer').onclick = () => {
+    if (currentAcc.gems >= 119) {
+      currentAcc.gems -= 119; currentAcc.cores += 900; currentAcc.powerPts += 90;
+      document.getElementById('shop-status-msg').textContent = '3x MEGA-BOX GEKAUFT!';
+      saveDeviceStore(); renderLobby(); renderShopView();
+    } else {
+      document.getElementById('shop-status-msg').textContent = 'Nicht genug 💎 Gems (119 nötig)';
+    }
+  };
+
+  document.getElementById('shop-side-offer').onclick = () => {
+    if (!lockedClasher) return;
+    if (lockedClasher.unlock === 'gem' && currentAcc.gems >= lockedClasher.cost) {
+      currentAcc.gems -= lockedClasher.cost; currentAcc.unlocked[lockedClasher.id] = true; currentAcc.selectedId = lockedClasher.id;
+      document.getElementById('shop-status-msg').textContent = `${lockedClasher.name} FREIGESCHALTET!`;
+      saveDeviceStore(); renderLobby(); renderShopView();
+    } else if (lockedClasher.unlock === 'core' && currentAcc.cores >= lockedClasher.cost) {
+      currentAcc.cores -= lockedClasher.cost; currentAcc.unlocked[lockedClasher.id] = true; currentAcc.selectedId = lockedClasher.id;
+      document.getElementById('shop-status-msg').textContent = `${lockedClasher.name} FREIGESCHALTET!`;
+      saveDeviceStore(); renderLobby(); renderShopView();
+    } else {
+      document.getElementById('shop-status-msg').textContent = 'Zu wenig Währung für Clasher';
+    }
+  };
+
+  const deals = [
+    { id: 'd1', cat: 'boxes',     title: 'BOX PACK',    sub: '+180 ⚡ & +20 🔋', cur: 'gem',  cost: 30,  mythic: false, fn: () => { currentAcc.cores += 180; currentAcc.powerPts += 20; } },
+    { id: 'd2', cat: 'boxes',     title: 'MEGA BOX',    sub: '+520 ⚡ & +60 🔋', cur: 'gem',  cost: 60,  mythic: false, fn: () => { currentAcc.cores += 520; currentAcc.powerPts += 60; } },
+    { id: 'd3', cat: 'skins',     title: 'MYTHIC SKIN', sub: `${c.name} Dino-Look`,cur: 'gem',  cost: 110, mythic: true,  fn: () => {
+      if (!currentAcc.ownedDesigns[c.id]) currentAcc.ownedDesigns[c.id] = ['classic'];
+      if (!currentAcc.ownedDesigns[c.id].includes('dino')) currentAcc.ownedDesigns[c.id].push('dino');
+      currentAcc.equippedDesign[c.id] = 'dino';
+    }},
+    { id: 'd4', cat: 'resources', title: '+35 POWER',   sub: 'Schadens-Punkte',  cur: 'core', cost: 220, mythic: false, fn: () => { currentAcc.powerPts += 35; } },
+    { id: 'd5', cat: 'resources', title: '+400 KERNE',  sub: 'Upgrade-Kerne',    cur: 'gem',  cost: 45,  mythic: false, fn: () => { currentAcc.cores += 400; } },
+    { id: 'd6', cat: 'skins',     title: 'CYBER LOOK',  sub: `${c.name} Cyber-Skin`,cur: 'gem', cost: 150, mythic: false, fn: () => {
+      if (!currentAcc.ownedDesigns[c.id]) currentAcc.ownedDesigns[c.id] = ['classic'];
+      if (!currentAcc.ownedDesigns[c.id].includes('cyber')) currentAcc.ownedDesigns[c.id].push('cyber');
+      currentAcc.equippedDesign[c.id] = 'cyber';
+    }}
+  ].filter(d => activeShopCat === 'all' || d.cat === activeShopCat);
+
+  const grid = document.getElementById('shop-daily-grid');
+  grid.innerHTML = '';
+  deals.forEach((d, idx) => {
+    const tile = document.createElement('div');
+    tile.className = `deal-tile ${d.mythic ? 'mythic' : ''}`;
+    const cId = `shop-mini-${idx}-${Date.now()}`;
+    tile.innerHTML = `
+      <div style="font-size:9.5px;font-weight:900;">${d.title}</div>
+      <canvas id="${cId}" width="54" height="36"></canvas>
+      <div style="font-size:8.5px;color:#e2e8f0;">${d.sub}</div>
+      <div class="deal-price">${d.cur === 'gem' ? '💎' : '⚡'} ${d.cost}</div>
+    `;
+    tile.onclick = () => {
+      if (d.cur === 'gem' && currentAcc.gems >= d.cost) {
+        currentAcc.gems -= d.cost; d.fn();
+        document.getElementById('shop-status-msg').textContent = `${d.title} gekauft!`;
+        saveDeviceStore(); renderLobby(); renderShopView();
+      } else if (d.cur === 'core' && currentAcc.cores >= d.cost) {
+        currentAcc.cores -= d.cost; d.fn();
+        document.getElementById('shop-status-msg').textContent = `${d.title} gekauft!`;
+        saveDeviceStore(); renderLobby(); renderShopView();
+      } else {
+        document.getElementById('shop-status-msg').textContent = 'Nicht genug Währung!';
+      }
+    };
+    grid.appendChild(tile);
+    const mCtx = tile.querySelector('canvas').getContext('2d');
+    if (d.cat === 'skins') {
+      drawClasherCharacter(mCtx, 27, 22, 0.45, c.color, c.accent, c.shot, c.style, 0.2);
+    } else {
+      drawBoxIcon(mCtx, 27, 20, d.id === 'd2', d.cur === 'core' ? '#f59e0b' : '#2563eb');
+    }
+  });
+}
+
+document.querySelectorAll('.shop-cat-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.shop-cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeShopCat = btn.dataset.scat;
+    renderShopView();
+  };
+});
+
+// VOLT PASS VIEW (Bild 3 Layout: Rewards + Quests)
+function renderPassView() {
+  const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
+  const des = activeDesign(c);
+  drawClasherCharacter(document.getElementById('pass-hero-canvas').getContext('2d'), 45, 40, 0.85, des.color, des.accent, des.shot, des.style, 0.15);
+
+  const tier = getCurrentPassTier();
+  const maxReq = VOLT_PASS_TIERS[VOLT_PASS_TIERS.length - 1].req;
+  document.getElementById('pass-xp-header').textContent = `XP ${currentAcc.passXp || 0} / ${maxReq} • STUFE ${tier}/10`;
+  document.getElementById('pass-gem-counter').textContent = currentAcc.gems;
+
+  document.getElementById('pass-rewards-panel').classList.toggle('hidden', activePassTab !== 'rewards');
+  document.getElementById('pass-quests-panel').classList.toggle('hidden', activePassTab !== 'quests');
+
+  const track = document.getElementById('pass-scroll-track');
+  track.innerHTML = '';
+  VOLT_PASS_TIERS.forEach(p => {
+    const reached = (currentAcc.passXp || 0) >= p.req;
+    const claimed = (currentAcc.claimedPass || []).includes(p.tier);
+    const col = document.createElement('div');
+    col.className = 'pass-step-col';
+    col.innerHTML = `
+      <div class="pass-reward-card ${claimed ? 'claimed' : reached ? 'ready' : ''}">
+        <div style="font-size:16px;">${claimed ? '✅' : p.icon}</div>
+        <div style="font-size:10px;font-weight:900;">${p.label}</div>
+        <div style="font-size:8px;color:#e9d5ff;">${claimed ? 'ABGEHOLT' : reached ? 'ABHOLEN' : `${p.req} XP`}</div>
+      </div>
+      <div class="pass-milestone-badge">${p.tier}</div>
+    `;
+    col.querySelector('.pass-reward-card').onclick = () => {
+      if (!reached || claimed) return;
+      if (!currentAcc.claimedPass) currentAcc.claimedPass = [];
+      currentAcc.claimedPass.push(p.tier);
+      currentAcc.cores += p.cores; currentAcc.gems += p.gems; currentAcc.powerPts += p.pts;
+      saveDeviceStore(); renderPassView(); renderLobby();
+    };
+    track.appendChild(col);
+  });
+
+  const qGrid = document.getElementById('pass-quests-panel');
+  qGrid.innerHTML = '';
+  QUEST_DEFS.forEach(q => {
+    const val = (currentAcc.stats && currentAcc.stats[q.key]) || 0;
+    const done = val >= q.target;
+    const claimed = (currentAcc.claimedQuests || []).includes(q.id);
+    const card = document.createElement('div');
+    card.className = `slot-card ${claimed ? 'active' : done ? 'ready' : ''}`;
+    card.innerHTML = `
+      <div class="slot-head"><span>${q.title}</span><span>${Math.min(val, q.target)}/${q.target}</span></div>
+      <div class="slot-sub">${claimed ? '✓ BELOHNUNG GEHOLT' : done ? 'FERTIG • TIPPEN (+XP & ⚡)' : `+${q.rewardXp} XP • +${q.rewardCores} ⚡`}</div>
+    `;
+    card.onclick = () => {
+      if (!done || claimed) return;
+      if (!currentAcc.claimedQuests) currentAcc.claimedQuests = [];
+      currentAcc.claimedQuests.push(q.id);
+      currentAcc.cores += q.rewardCores;
+      currentAcc.gems += q.rewardGems;
+      currentAcc.passXp = (currentAcc.passXp || 0) + q.rewardXp;
+      saveDeviceStore(); renderPassView(); renderLobby();
+    };
+    qGrid.appendChild(card);
+  });
+}
+
+document.getElementById('pass-tab-rewards').onclick = () => {
+  activePassTab = 'rewards';
+  document.getElementById('pass-tab-rewards').classList.add('active');
+  document.getElementById('pass-tab-quests').classList.remove('active');
+  renderPassView();
+};
+document.getElementById('pass-tab-quests').onclick = () => {
+  activePassTab = 'quests';
+  document.getElementById('pass-tab-quests').classList.add('active');
+  document.getElementById('pass-tab-rewards').classList.remove('active');
+  renderPassView();
+};
+
+// FRIENDS, CHAT & RECORDS (keine doppelten Namen)
 function renderFriendsAndChat() {
+  const st = currentAcc.stats || { totalKills: 0, bestKills: 0, matchesPlayed: 0 };
+  document.getElementById('records-banner').textContent =
+    `REKORDE: BEST ${st.bestKills} KILLS • GESAMT ${st.totalKills} KILLS • ${st.matchesPlayed} MATCHES`;
+
   const fList = document.getElementById('friends-list');
   fList.innerHTML = '';
   currentAcc.friends.forEach(fr => {
@@ -1279,12 +1795,14 @@ document.getElementById('friend-add-btn').onclick = () => {
   const inp = document.getElementById('friend-add-input');
   const name = inp.value.trim();
   if (!name || name.toLowerCase() === currentAcc.username.toLowerCase()) return;
-  if (!currentAcc.friends.some(f => f.name.toLowerCase() === name.toLowerCase())) {
-    currentAcc.friends.push({ name, online: true });
-    if (!currentAcc.chats[name]) currentAcc.chats[name] = [{ from: name, text: `Hey ${currentAcc.username}, bereit für Volt Clash?` }];
-    selectedFriendName = name; inp.value = '';
-    saveDeviceStore(); renderFriendsAndChat();
+  if (currentAcc.friends.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+    document.getElementById('chat-target-label').textContent = `Name "${name}" existiert schon in deiner Liste!`;
+    return;
   }
+  currentAcc.friends.push({ name, online: true });
+  if (!currentAcc.chats[name]) currentAcc.chats[name] = [{ from: name, text: `Hey ${currentAcc.username}, bereit für Volt Clash?` }];
+  selectedFriendName = name; inp.value = '';
+  saveDeviceStore(); renderFriendsAndChat();
 };
 
 document.getElementById('chat-send-btn').onclick = () => {
@@ -1312,7 +1830,7 @@ document.getElementById('tab-pass').onclick = () => openDrawer('pass');
 document.getElementById('tab-friends').onclick = () => openDrawer('friends');
 document.getElementById('close-drawer-btn').onclick = () => document.getElementById('modal-drawer').classList.add('hidden');
 
-// Arena mit Steckdosen-Zonen, Bot-Sichtfeld, breitem Ziel-Kegel & Super nach 4 Schüssen
+// ARENA ENGINE (Steckdosen, Boost-Pads, Fässer, Power-Würfel, Schadenszahlen, Screen-Shake, Super nach 4 Schüssen)
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 const W_W = 1600;
@@ -1329,11 +1847,18 @@ let lastT = 0;
 let kills = 0;
 let gainCores = 0;
 let gainGems = 0;
+let shakeT = 0;
+let lastSocketIdx = -1;
+
 let fighters = [];
 let bullets = [];
 let walls = [];
 let crates = [];
-let sockets = []; // Steckdosen-Versteckzonen
+let barrels = [];
+let boostPads = [];
+let sockets = [];
+let powerCubes = [];
+let dmgPopups = [];
 
 let stick = { active: false, id: null, dx: 0, dy: 0 };
 let aimStick = { active: false, id: null, dx: 0, dy: 0 };
@@ -1414,46 +1939,57 @@ document.getElementById('btn-dash').addEventListener('touchstart', e => {
   if (isPortrait) return;
   e.preventDefault();
   const p1 = fighters.find(f => f.ctrl === 'p1');
-  if (p1 && p1.alive && p1.dashCd <= 0) { p1.dashT = 0.16; p1.dashCd = 1.4; }
+  if (p1 && p1.alive && p1.dashCd <= 0) { p1.dashT = 0.16; p1.dashCd = 1.4; playSfx('shoot'); }
+}, { passive: false });
+
+document.getElementById('btn-gadget').addEventListener('touchstart', e => {
+  if (isPortrait) return;
+  e.preventDefault();
+  const p1 = fighters.find(f => f.ctrl === 'p1');
+  if (p1 && p1.alive && !p1.gadgetUsed) {
+    p1.gadgetUsed = true;
+    p1.shieldHp = 900;
+    document.getElementById('btn-gadget').classList.add('used');
+    dmgPopups.push({ x: p1.x, y: p1.y - 26, text: '+900 SCHILD', color: '#4ade80', t: 0.9 });
+    playSfx('super');
+  }
 }, { passive: false });
 
 function triggerSuper(u) {
   if (!u || !u.alive || u.superCharges < 4) return;
   u.superCharges = 0;
+  shakeT = 0.18;
+  playSfx('super');
 
   if (u.superType === 'flame_breath') {
-    // Breiter Flammen-/Drachenstoß nach vorne
     for (let i = 0; i < 9; i++) {
       const a = u.angle + ((i / 8) - 0.5) * 0.85;
       bullets.push({
         owner: u.id, x: u.x + Math.cos(a) * 20, y: u.y + Math.sin(a) * 20,
-        vx: Math.cos(a) * 520, vy: Math.sin(a) * 520,
-        dmg: Math.round(u.dmg * 0.85), dist: u.range * 1.15, color: '#ff5400', r: 9.5, isSuper: true
+        vx: Math.cos(a) * 530, vy: Math.sin(a) * 530,
+        dmg: Math.round(u.dmg * 0.88), dist: u.range * 1.15, color: '#ff5400', r: 9.5, isSuper: true
       });
     }
   } else if (u.superType === 'blast_wave') {
-    // Kraftvolle Druckwelle nach vorne + Schockring
     for (let i = 0; i < 10; i++) {
       const a = u.angle + ((i / 9) - 0.5) * 1.1;
       bullets.push({
         owner: u.id, x: u.x + Math.cos(a) * 18, y: u.y + Math.sin(a) * 18,
-        vx: Math.cos(a) * 540, vy: Math.sin(a) * 540,
-        dmg: Math.round(u.dmg * 0.9), dist: u.range * 1.05, color: '#38bdf8', r: 9, isSuper: true
+        vx: Math.cos(a) * 550, vy: Math.sin(a) * 550,
+        dmg: Math.round(u.dmg * 0.92), dist: u.range * 1.05, color: '#38bdf8', r: 9, isSuper: true
       });
     }
   } else if (u.superType === 'dash_burst') {
-    // Turbo-Vorstoß + Salve
     u.dashT = 0.24;
     for (let i = 0; i < 6; i++) {
       const a = u.angle + ((i / 5) - 0.5) * 0.7;
       bullets.push({
         owner: u.id, x: u.x + Math.cos(a) * 20, y: u.y + Math.sin(a) * 20,
         vx: Math.cos(a) * 650, vy: Math.sin(a) * 650,
-        dmg: Math.round(u.dmg * 0.85), dist: u.range * 1.1, color: '#22d3ee', r: 8, isSuper: true
+        dmg: Math.round(u.dmg * 0.86), dist: u.range * 1.1, color: '#22d3ee', r: 8, isSuper: true
       });
     }
   } else if (u.superType === 'pierce_shot') {
-    // Starke Dreifach-Durchbruchsalve
     for (let i = 0; i < 3; i++) {
       const a = u.angle + (i - 1) * 0.16;
       bullets.push({
@@ -1463,7 +1999,6 @@ function triggerSuper(u) {
       });
     }
   } else {
-    // Eigener 360°-Blitz-/Sternensturm (nova_storm)
     for (let i = 0; i < 10; i++) {
       const a = u.angle + (i / 10) * Math.PI * 2;
       bullets.push({
@@ -1489,10 +2024,11 @@ function updateSuperButtonUI() {
   if (!p1) return;
   const ready = p1.superCharges >= 4;
   btn.classList.toggle('ready', ready);
-  btn.textContent = ready ? 'SUPER!' : `${p1.superCharges}/4`;
+  btn.textContent = ready ? 'SUPER!' : `${Math.min(4, Math.floor(p1.superCharges))}/4`;
 }
 
 function setupArena() {
+  const mapId = (currentAcc && currentAcc.selectedMapId) || 'neon';
   walls = [
     { x: 360, y: 210, w: 110, h: 44 },
     { x: 1130, y: 210, w: 110, h: 44 },
@@ -1500,22 +2036,45 @@ function setupArena() {
     { x: 1130, y: 706, w: 110, h: 44 },
     { x: 730, y: 420, w: 140, h: 44 }
   ];
+  if (mapId === 'lava') {
+    walls.push({ x: 540, y: 450, w: 70, h: 70 }, { x: 990, y: 450, w: 70, h: 70 });
+  } else if (mapId === 'frost') {
+    walls.push({ x: 760, y: 150, w: 80, h: 40 }, { x: 760, y: 770, w: 80, h: 40 });
+  }
+
   crates = [
-    { x: 650, y: 300, w: 40, h: 40, hp: 900 },
-    { x: 910, y: 300, w: 40, h: 40, hp: 900 },
-    { x: 650, y: 620, w: 40, h: 40, hp: 900 },
-    { x: 910, y: 620, w: 40, h: 40, hp: 900 }
+    { x: 650, y: 300, w: 40, h: 40, hp: 850 },
+    { x: 910, y: 300, w: 40, h: 40, hp: 850 },
+    { x: 650, y: 620, w: 40, h: 40, hp: 850 },
+    { x: 910, y: 620, w: 40, h: 40, hp: 850 }
   ];
-  // Steckdosen-Zonen auf der Map (verstecken Kämpfer vor Bots, außer Bot geht selbst hinein)
+
+  // Explosive Fässer
+  barrels = [
+    { x: 520, y: 310, r: 16, hp: 450, alive: true },
+    { x: 1080, y: 650, r: 16, hp: 450, alive: true }
+  ];
+
+  // Speed Boost-Pads
+  boostPads = [
+    { x: 520, y: 480, r: 24 },
+    { x: 1080, y: 480, r: 24 }
+  ];
+
+  // Steckdosen-Versteckzonen
   sockets = [
     { x: 160, y: 140, w: 150, h: 120 },
     { x: 1290, y: 140, w: 150, h: 120 },
     { x: 160, y: 700, w: 150, h: 120 },
     { x: 1290, y: 700, w: 150, h: 120 },
-    { x: 720, y: 250, w: 160, h: 110 },
-    { x: 720, y: 600, w: 160, h: 110 }
+    { x: 720, y: 240, w: 160, h: 110 },
+    { x: 720, y: 610, w: 160, h: 110 }
   ];
+
+  powerCubes = [];
+  dmgPopups = [];
   bullets = [];
+  lastSocketIdx = -1;
 }
 
 function getSocketAt(x, y) {
@@ -1540,6 +2099,7 @@ function hasLineOfSight(ax, ay, bx, by) {
 
 function canBotSeeTarget(bot, target) {
   if (!target || !target.alive || target.id === bot.id) return false;
+  if (target.revealT > 0) return true;
   const botSock = getSocketAt(bot.x, bot.y);
   const tgtSock = getSocketAt(target.x, target.y);
 
@@ -1560,20 +2120,22 @@ function makeUnit(id, x, y, base, lvl, design, ctrl, bot) {
     color: design.color, accent: design.accent, shot: design.shot, style: design.style,
     atkType: base.atkType, superType: base.superType,
     x, y, r: 19, angle: 0,
-    speed: base.speed, maxHp: st.hp, hp: st.hp, dmg: st.dmg,
+    speed: base.speed, maxHp: st.hp, hp: st.hp, baseDmg: st.dmg, dmg: st.dmg,
+    pwrCubes: 0, shieldHp: 0, gadgetUsed: false, revealT: 0,
     range: base.range, cone: base.cone, spread: base.spread, pellets: base.pellets,
     reloadMs: base.reload, cdMs: base.cd,
-    ammo: 3, reloadT: 0, fireT: 0, dashT: 0, dashCd: 0,
-    superCharges: 0, // Lädt nach 4 Schüssen / Treffern auf (0..4)
+    ammo: 3, reloadT: 0, fireT: 0, dashT: 0, dashCd: 0, boostT: 0,
+    superCharges: 0,
     ctrl, bot, aiT: 0, aiDir: { x: 0, y: 0 }, alive: true, respT: 0
   };
 }
 
 function startMatch() {
   if (isPortrait || !currentAcc) return;
-  if (!currentAcc.unlocked[currentAcc.selectedId]) { currentAcc.selectedId = 'volt'; saveDeviceStore(); }
+  if (!currentAcc.unlocked[currentAcc.selectedId]) { currentAcc.selectedId = 'draco'; saveDeviceStore(); }
   setupArena();
   kills = 0; gainCores = 0; gainGems = 0; fighters = [];
+  document.getElementById('btn-gadget').classList.remove('used');
 
   const chosen = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
   const lvl = currentAcc.levels[chosen.id] || 1;
@@ -1623,8 +2185,10 @@ function shootUnit(u) {
   if (!u.alive || u.ammo < 1 || u.fireT > 0) return;
   u.ammo -= 1;
   u.fireT = u.cdMs / 1000;
-  // Jeder abgefeuerte Schuss lädt die Super um 1/4 (nach 4 Schüssen voll)
+  // Wer in einer Steckdose schießt, wird kurz sichtbar
+  if (getSocketAt(u.x, u.y) !== -1) u.revealT = 0.85;
   chargeSuper(u, 1);
+  if (u.ctrl === 'p1') playSfx('shoot');
 
   for (let i = 0; i < u.pellets; i++) {
     const off = u.pellets === 1 ? 0 : ((i / (u.pellets - 1)) - 0.5) * u.spread;
@@ -1636,6 +2200,34 @@ function shootUnit(u) {
       vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
       dmg: u.dmg, dist: u.range, color: u.shot, r: rad, isSuper: false
     });
+  }
+}
+
+function applyDamageToUnit(t, dmg, attackerId) {
+  if (!t.alive) return;
+  let rem = dmg;
+  if (t.shieldHp > 0) {
+    const absorbed = Math.min(t.shieldHp, rem);
+    t.shieldHp -= absorbed;
+    rem -= absorbed;
+  }
+  t.hp -= rem;
+  dmgPopups.push({ x: t.x, y: t.y - 24, text: `-${dmg}`, color: '#fde047', t: 0.65 });
+  if (t.ctrl === 'p1' || attackerId === 1) playSfx('hit');
+
+  if (t.hp <= 0) {
+    t.alive = false; t.respT = 3.5;
+    playSfx('ko');
+    if (attackerId === 1) {
+      kills += 1;
+      shakeT = 0.14;
+      gainCores += 18;
+      if (kills % 3 === 0) gainGems += 3;
+      if (currentAcc) {
+        if (!currentAcc.mastery) currentAcc.mastery = {};
+        currentAcc.mastery[currentAcc.selectedId] = (currentAcc.mastery[currentAcc.selectedId] || 1) + 1;
+      }
+    }
   }
 }
 
@@ -1652,6 +2244,35 @@ function stepUnit(u, dt) {
   u.fireT = Math.max(0, u.fireT - dt);
   u.dashT = Math.max(0, u.dashT - dt);
   u.dashCd = Math.max(0, u.dashCd - dt);
+  u.boostT = Math.max(0, u.boostT - dt);
+  u.revealT = Math.max(0, u.revealT - dt);
+
+  for (const pad of boostPads) {
+    if (Math.hypot(u.x - pad.x, u.y - pad.y) < u.r + pad.r) u.boostT = 0.65;
+  }
+
+  for (let i = powerCubes.length - 1; i >= 0; i--) {
+    const pc = powerCubes[i];
+    if (Math.hypot(u.x - pc.x, u.y - pc.y) < u.r + 14) {
+      u.pwrCubes += 1;
+      u.dmg = Math.round(u.baseDmg * (1 + u.pwrCubes * 0.15));
+      u.maxHp += 250;
+      u.hp = Math.min(u.maxHp, u.hp + 250);
+      dmgPopups.push({ x: u.x, y: u.y - 28, text: '+POWER!', color: '#f472b6', t: 0.75 });
+      powerCubes.splice(i, 1);
+    }
+  }
+
+  if (u.ctrl === 'p1' && currentAcc) {
+    const sIdx = getSocketAt(u.x, u.y);
+    if (sIdx !== -1 && sIdx !== lastSocketIdx) {
+      lastSocketIdx = sIdx;
+      if (!currentAcc.stats) currentAcc.stats = { totalKills: 0, bestKills: 0, matchesPlayed: 0, socketEnters: 0 };
+      currentAcc.stats.socketEnters = (currentAcc.stats.socketEnters || 0) + 1;
+    } else if (sIdx === -1) {
+      lastSocketIdx = -1;
+    }
+  }
 
   if (u.ammo < 3) {
     u.reloadT += dt * 1000;
@@ -1671,7 +2292,6 @@ function stepUnit(u, dt) {
       u.angle = Math.atan2(my, mx);
     }
   } else {
-    // Bot sieht dich NUR bei Sichtkontakt & wenn du nicht in einer fremden Steckdose steckst
     let visibleTarget = null, bestD = 9999;
     for (const o of fighters) {
       if (canBotSeeTarget(u, o)) {
@@ -1692,7 +2312,6 @@ function stepUnit(u, dt) {
         want = true;
       }
     } else {
-      // Patrouilliert blind auf der Map ohne Spielerposition zu kennen
       u.aiT -= dt;
       if (u.aiT <= 0) {
         u.aiT = 0.7 + Math.random() * 0.8;
@@ -1704,9 +2323,9 @@ function stepUnit(u, dt) {
     }
   }
 
-  const sp = u.speed * (u.dashT > 0 ? 2.5 : 1);
-  u.x += mx * sp * dt;
-  u.y += my * sp * dt;
+  const mult = (u.dashT > 0 ? 2.5 : 1) * (u.boostT > 0 ? 1.35 : 1);
+  u.x += mx * u.speed * mult * dt;
+  u.y += my * u.speed * mult * dt;
   collideObs(u);
   if (want) shootUnit(u);
 }
@@ -1732,8 +2351,31 @@ function stepBullets(dt, p1) {
         const ny = Math.max(cr.y, Math.min(b.y, cr.y + cr.h));
         if (Math.hypot(b.x - nx, b.y - ny) < b.r) {
           cr.hp -= b.dmg;
-          if (cr.hp <= 0) { crates.splice(c, 1); if (b.owner === p1.id) gainCores += 12; }
+          if (cr.hp <= 0) {
+            powerCubes.push({ x: cr.x + cr.w / 2, y: cr.y + cr.h / 2 });
+            crates.splice(c, 1);
+            if (b.owner === p1.id) gainCores += 12;
+          }
           gone = true; break;
+        }
+      }
+    }
+    if (!gone) {
+      for (const br of barrels) {
+        if (!br.alive) continue;
+        if (Math.hypot(b.x - br.x, b.y - br.y) < b.r + br.r) {
+          br.hp -= b.dmg;
+          gone = true;
+          if (br.hp <= 0) {
+            br.alive = false; shakeT = 0.22; playSfx('super');
+            dmgPopups.push({ x: br.x, y: br.y - 20, text: 'BOOM!', color: '#fb923c', t: 0.8 });
+            for (const f of fighters) {
+              if (f.alive && Math.hypot(f.x - br.x, f.y - br.y) < 120) {
+                applyDamageToUnit(f, 550, b.owner);
+              }
+            }
+          }
+          break;
         }
       }
     }
@@ -1741,38 +2383,52 @@ function stepBullets(dt, p1) {
       for (const t of fighters) {
         if (!t.alive || t.id === b.owner) continue;
         if (Math.hypot(t.x - b.x, t.y - b.y) < t.r + b.r + 3) {
-          t.hp -= b.dmg;
+          applyDamageToUnit(t, b.dmg, b.owner);
           const atk = fighters.find(x => x.id === b.owner);
-          if (atk && !b.isSuper) chargeSuper(atk, 0.25); // Treffer lädt zusätzlich leicht mit
-          if (t.hp <= 0) {
-            t.alive = false; t.respT = 3.5;
-            if (b.owner === p1.id) {
-              kills += 1;
-              gainCores += 18;
-              if (kills % 3 === 0) gainGems += 3;
-            }
-          }
+          if (atk && !b.isSuper) chargeSuper(atk, 0.25);
           gone = true; break;
         }
       }
     }
     if (gone) bullets.splice(i, 1);
   }
+
+  for (let i = dmgPopups.length - 1; i >= 0; i--) {
+    dmgPopups[i].y -= 28 * dt;
+    dmgPopups[i].t -= dt;
+    if (dmgPopups[i].t <= 0) dmgPopups.splice(i, 1);
+  }
 }
 
 function drawGame(camX, camY, p1) {
-  ctx.fillStyle = '#081836';
+  const mapObj = MAPS.find(m => m.id === ((currentAcc && currentAcc.selectedMapId) || 'neon')) || MAPS[0];
+  let sx = 0, sy = 0;
+  if (shakeT > 0) {
+    sx = (Math.random() - 0.5) * 9;
+    sy = (Math.random() - 0.5) * 9;
+  }
+
+  ctx.fillStyle = '#061026';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.save();
-  ctx.translate(-camX, -camY);
+  ctx.translate(-camX + sx, -camY + sy);
 
-  ctx.fillStyle = '#10254d';
+  ctx.fillStyle = mapObj.bg;
   ctx.fillRect(0, 0, W_W, W_H);
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.strokeStyle = mapObj.grid;
   for (let x = 0; x <= W_W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, W_H); ctx.stroke(); }
   for (let y = 0; y <= W_H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W_W, y); ctx.stroke(); }
 
-  // Steckdosen-Versteckzonen zeichnen
+  // Boost-Pads
+  for (const pad of boostPads) {
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+    ctx.beginPath(); ctx.arc(pad.x, pad.y, pad.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#e0f2fe'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('>>', pad.x, pad.y + 4);
+  }
+
+  // Steckdosen-Versteckzonen
   for (const s of sockets) {
     ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
     ctx.fillRect(s.x, s.y, s.w, s.h);
@@ -1782,7 +2438,6 @@ function drawGame(camX, camY, p1) {
     ctx.strokeRect(s.x, s.y, s.w, s.h);
     ctx.setLineDash([]);
 
-    // Steckdosen-Symbol in der Mitte
     const mx = s.x + s.w / 2, my = s.y + s.h / 2;
     ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
     ctx.beginPath(); ctx.arc(mx, my, 16, 0, Math.PI * 2); ctx.fill();
@@ -1791,16 +2446,29 @@ function drawGame(camX, camY, p1) {
     ctx.fillRect(mx + 3, my - 4, 3, 8);
   }
 
+  // Power-Würfel
+  for (const pc of powerCubes) {
+    ctx.fillStyle = '#f472b6';
+    ctx.beginPath(); ctx.roundRect(pc.x - 10, pc.y - 10, 20, 20, 4); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+
   for (const w of walls) {
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(w.x, w.y, w.w, w.h);
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(w.x, w.y, w.w, w.h);
+    ctx.fillStyle = mapObj.wall; ctx.fillRect(w.x, w.y, w.w, w.h);
+    ctx.strokeStyle = mapObj.wallStroke; ctx.lineWidth = 2; ctx.strokeRect(w.x, w.y, w.w, w.h);
   }
   for (const cr of crates) {
     ctx.fillStyle = '#92400e'; ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
     ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(cr.x, cr.y, cr.w, cr.h);
   }
+  for (const br of barrels) {
+    if (!br.alive) continue;
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.arc(br.x, br.y, br.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2; ctx.stroke();
+  }
 
-  // Breiter Ziel-Kegel beim manuellen Zielen mit dem rechten Stick
+  // Breiter Ziel-Kegel beim Zielen
   if (p1 && p1.alive && aimStick.active && Math.hypot(aimStick.dx, aimStick.dy) >= 0.25) {
     ctx.save();
     const halfCone = p1.cone * 0.5;
@@ -1829,34 +2497,44 @@ function drawGame(camX, camY, p1) {
     const inSock = getSocketAt(f.x, f.y) !== -1;
 
     ctx.save();
-    // Wenn Spieler in einer Steckdose versteckt ist, halbtransparent anzeigen
-    if (inSock && f.ctrl === 'p1') ctx.globalAlpha = 0.65;
+    if (inSock && f.revealT <= 0 && f.ctrl === 'p1') ctx.globalAlpha = 0.62;
     drawClasherCharacter(ctx, f.x, f.y + 6, 0.74, f.color, f.accent, f.shot, f.style, f.angle);
 
-    // HP-Balken
+    if (f.shieldHp > 0) {
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r + 6, 0, Math.PI * 2); ctx.stroke();
+    }
+
     const bw = 44;
     ctx.fillStyle = 'rgba(0,0,0,0.72)';
     ctx.fillRect(f.x - bw / 2, f.y - f.r - 22, bw, 5);
     ctx.fillStyle = f.ctrl === 'p1' ? '#4ade80' : '#f87171';
     ctx.fillRect(f.x - bw / 2, f.y - f.r - 22, bw * Math.max(0, f.hp / f.maxHp), 5);
 
-    // Super-Ladestand sichtbar über dem Charakter (4 Segmente)
     const segW = 9, gap = 2;
     const totalW = 4 * segW + 3 * gap;
-    const sx = f.x - totalW / 2;
-    const sy = f.y - f.r - 30;
+    const sxBar = f.x - totalW / 2;
+    const syBar = f.y - f.r - 30;
     for (let s = 0; s < 4; s++) {
       ctx.fillStyle = s < Math.floor(f.superCharges) ? '#ffd000' : 'rgba(255,255,255,0.22)';
-      ctx.fillRect(sx + s * (segW + gap), sy, segW, 5);
+      ctx.fillRect(sxBar + s * (segW + gap), syBar, segW, 5);
     }
     if (f.superCharges >= 4) {
       ctx.fillStyle = '#ffd000';
       ctx.font = '900 9px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('SUPER!', f.x, sy - 3);
+      ctx.fillText('SUPER!', f.x, syBar - 3);
     }
     ctx.restore();
   }
+
+  for (const pop of dmgPopups) {
+    ctx.fillStyle = pop.color;
+    ctx.font = '900 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(pop.text, pop.x, pop.y);
+  }
+
   ctx.restore();
 }
 
@@ -1864,6 +2542,7 @@ function gameLoop(now) {
   if (!inGame) return;
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
+  shakeT = Math.max(0, shakeT - dt);
 
   if (!isPortrait && currentAcc) {
     const p1 = fighters.find(f => f.ctrl === 'p1');
@@ -1875,7 +2554,13 @@ function gameLoop(now) {
     const camY = Math.max(0, Math.min(W_H - canvas.height, p1.y - canvas.height / 2));
     drawGame(camX, camY, p1);
 
+    const hiddenNow = getSocketAt(p1.x, p1.y) !== -1 && p1.revealT <= 0;
+    const hTag = document.getElementById('g-hide-status');
+    hTag.textContent = hiddenNow ? '⚡ GETARNT IN STECKDOSEN' : 'SICHTBAR';
+    hTag.style.color = hiddenNow ? '#fde047' : '#e2e8f0';
+
     document.getElementById('g-kills').textContent = kills;
+    document.getElementById('g-pwr').textContent = 1 + p1.pwrCubes;
     document.getElementById('g-cores').textContent = gainCores;
     document.getElementById('g-gems').textContent = gainGems;
     document.getElementById('g-hp').textContent = Math.max(0, Math.round(p1.hp));
@@ -1890,6 +2575,12 @@ function gameLoop(now) {
       currentAcc.powerPts += kills * 5;
       currentAcc.passXp = (currentAcc.passXp || 0) + earnedPassXp;
       currentAcc.trophies[currentAcc.selectedId] = (currentAcc.trophies[currentAcc.selectedId] || 0) + earnedT;
+
+      if (!currentAcc.stats) currentAcc.stats = { totalKills: 0, bestKills: 0, matchesPlayed: 0, socketEnters: 0 };
+      currentAcc.stats.totalKills += kills;
+      currentAcc.stats.bestKills = Math.max(currentAcc.stats.bestKills || 0, kills);
+      currentAcc.stats.matchesPlayed = (currentAcc.stats.matchesPlayed || 0) + 1;
+
       saveDeviceStore();
 
       document.getElementById('hud').classList.add('hidden');
