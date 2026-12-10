@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>VOLT CLASH</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100dvh;
+    background: #061838;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    display: block;
+    z-index: 1;
+  }
+
+  /* Hochformat gesperrt */
+  #portrait-lock {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #050c1d;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 12px;
+  }
+  #portrait-lock h2 { font-size: 22px; color: #ffd000; }
+  #portrait-lock p { font-size: 14px; color: #cbd5e1; max-width: 300px; }
+
+  /* Brawl-Lobby im Querformat */
+  #lobby {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: radial-gradient(circle at 50% 45%, #1d8cf8 0%, #0b3b8c 58%, #07193d 100%);
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #lobby.hidden, #modal-drawer.hidden, #hud.hidden, #touch-ui.hidden, #gameover.hidden {
+    display: none !important;
+  }
+
+  /* Oben: Profil links, Währungen rechts */
+  .top-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .profile-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(8, 22, 54, 0.78);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 4px 10px 4px 5px;
+  }
+  .avatar-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    border: 1.5px solid #fff;
+  }
+  .trophy-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 86px;
+  }
+  .trophy-num { font-size: 12px; font-weight: 900; color: #ffd000; }
+  .xp-bar { width: 100%; height: 6px; background: #0f172a; border-radius: 99px; overflow: hidden; }
+  .xp-fill { height: 100%; width: 65%; background: #4ade80; }
+
+  .top-currencies {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .curr-pill {
+    background: rgba(8, 22, 54, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .c-cores { color: #fde047; border-color: rgba(253, 224, 71, 0.5); }
+  .c-gems  { color: #4ade80; border-color: rgba(74, 222, 128, 0.5); }
+  .c-pts   { color: #f472b6; border-color: rgba(244, 114, 182, 0.5); }
+
+  /* Mitte: Linke Buttons, Clasher in Mitte, Rechte Buttons */
+  .main-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 92px 1fr 92px;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .side-btn {
+    background: linear-gradient(180deg, #2563eb, #1d4ed8);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    padding: 8px 6px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 4px 0 #0f2966;
+  }
+  .side-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0f2966; }
+  .side-btn.shop-btn { background: linear-gradient(180deg, #0ea5e9, #0284c7); }
+
+  .center-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .hero-rank-banner {
+    background: rgba(8, 22, 54, 0.85);
+    border: 2px solid #ffd000;
+    border-radius: 12px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #ffd000;
+  }
+  #hero-stage-canvas {
+    position: static;
+    width: 150px;
+    height: 130px;
+  }
+  .hero-label {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+  .hero-mini-stats {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #e2e8f0;
+  }
+  .hero-mini-stats span {
+    background: rgba(8, 22, 54, 0.75);
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+
+  /* Unten: Pass links, Modus Mitte, PLAY rechts */
+  .bottom-bar {
+    display: grid;
+    grid-template-columns: 155px 1fr 135px;
+    align-items: center;
+    gap: 10px;
+  }
+  .pass-box {
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    padding: 6px 10px;
+    color: #111827;
+    font-weight: 900;
+    font-size: 11px;
+  }
+  .pass-track {
+    margin-top: 4px;
+    height: 7px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .pass-fill { height: 100%; width: 55%; background: #fef08a; }
+
+  .mode-picker {
+    background: rgba(8, 22, 54, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .mode-title { font-size: 13px; font-weight: 900; color: #fff; }
+  .mode-sub { font-size: 10px; color: #4ade80; font-weight: 800; }
+
+  .play-btn {
+    background: linear-gradient(180deg, #ffd000, #f59e0b);
+    border: 2.5px solid #fffbeb;
+    border-radius: 14px;
+    padding: 11px 16px;
+    color: #111827;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #b45309;
+  }
+  .play-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #b45309; }
+
+  /* Drawer für Clasher, Skin-Shop & Schaden-Upgrade */
+  #modal-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(5, 12, 29, 0.94);
+    padding:
+      max(10px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .drawer-tabs { display: flex; gap: 8px; }
+  .d-tab {
+    background: #132347;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .d-tab.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .close-btn {
+    background: #dc2626;
+    border: none;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .drawer-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px;
+    min-height: 0;
+  }
+  .upg-card {
+    background: #0f1d3d;
+    border: 1.5px solid rgba(255,255,255,0.16);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .upg-action {
+    background: linear-gradient(180deg, #22c55e, #15803d);
+    border: none;
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .upg-action:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .grid-list {
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-right: 4px;
+  }
+  .slot-card {
+    background: #132347;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 11px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .slot-card.active { border-color: #ffd000; background: #1c3569; }
+  .slot-card.locked { opacity: 0.75; border-style: dashed; }
+  .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .slot-sub { font-size: 10px; color: #cbd5e1; }
+
+  /* In-Game HUD & Touch */
+  #hud {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 900;
+    pointer-events: none;
+  }
+  .hud-tag {
+    background: rgba(8, 22, 54, 0.82);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  #touch-ui { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+  #stick-zone {
+    position: fixed;
+    left: max(18px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(8, 22, 54, 0.45);
+    border: 2px solid rgba(255,255,255,0.35);
+    pointer-events: auto;
+  }
+  #stick-knob {
+    position: absolute;
+    left: 32px;
+    top: 32px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 208, 0, 0.88);
+  }
+  .pad-right {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: auto;
+  }
+  .g-btn {
+    border-radius: 50%;
+    border: 2px solid #fff;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  #btn-fire  { width: 74px; height: 74px; background: #ef4444; color: #fff; font-size: 12px; }
+  #btn-super { width: 54px; height: 54px; background: #ffd000; color: #111; font-size: 10px; }
+  #btn-dash  { width: 48px; height: 48px; background: #38bdf8; color: #111; font-size: 10px; }
+
+  #gameover {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(5, 12, 29, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div id="portrait-lock">
+  <div style="font-size:38px;">↻ 📱</div>
+  <h2>NUR QUERFORMAT</h2>
+  <p>Bitte drehe dein iPhone 12 ins Querformat. Im Hochformat ist Spielen gesperrt.</p>
+</div>
+
+<canvas id="c"></canvas>
+
+<!-- Brawl-Stars-Lobby -->
+<div id="lobby">
+  <div class="top-hud">
+    <div class="profile-box">
+      <div class="avatar-badge">⚡</div>
+      <div class="trophy-meter">
+        <div class="trophy-num">🏆 <span id="total-trophies">0</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="top-currencies">
+      <div class="curr-pill c-cores">⚡ <span id="lob-cores">0</span></div>
+      <div class="curr-pill c-gems">💎 <span id="lob-gems">0</span></div>
+      <div class="curr-pill c-pts">🔋 <span id="lob-pts">0</span></div>
+    </div>
+  </div>
+
+  <div class="main-stage">
+    <div class="side-col">
+      <button type="button" class="side-btn shop-btn" id="open-shop-btn">🛒<span>SKIN-SHOP</span></button>
+      <button type="button" class="side-btn" id="open-clashers-btn">⚔️<span>CLASHER</span></button>
+      <button type="button" class="side-btn" id="open-upgrade-btn">⚡<span>UPGRADE</span></button>
+    </div>
+
+    <div class="center-hero">
+      <div class="hero-rank-banner">RANG <span id="hero-rank">1</span> • 🏆 <span id="hero-trophies">0</span></div>
+      <canvas id="hero-stage-canvas" width="150" height="130"></canvas>
+      <div class="hero-label" id="hero-title">VOLT</div>
+      <div class="hero-mini-stats">
+        <span>LVL <b id="hero-lvl">1</b></span>
+        <span>SCHADEN <b id="hero-dmg">340</b></span>
+        <span>HP <b id="hero-hp">2600</b></span>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <button type="button" class="side-btn" id="info-btn">ℹ️<span>INFO</span></button>
+      <button type="button" class="side-btn" id="reset-btn">🔄<span>RESET</span></button>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="pass-box">
+      <div>VOLT PASS • STUFE <span id="pass-tier">3</span></div>
+      <div class="pass-track"><div class="pass-fill" id="pass-fill"></div></div>
+    </div>
+
+    <div class="mode-picker" id="mode-picker">
+      <div class="mode-title" id="mode-label">SOLO SHOWDOWN</div>
+      <div class="mode-sub" id="mode-sub">Tippen für 2P Lokal</div>
+    </div>
+
+    <button type="button" class="play-btn" id="play-btn">PLAY</button>
+  </div>
+</div>
+
+<!-- Drawer für Clasher (20), Skin-Shop & Schadens-Upgrade -->
+<div id="modal-drawer" class="hidden">
+  <div class="drawer-top">
+    <div class="drawer-tabs">
+      <button type="button" class="d-tab active" id="dtab-clashers">CLASHER (20)</button>
+      <button type="button" class="d-tab" id="dtab-skins">SKIN-SHOP</button>
+    </div>
+    <button type="button" class="close-btn" id="close-drawer-btn">SCHLIESSEN</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="upg-card">
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#ffd000;" id="drawer-hero-name">VOLT</div>
+        <div style="font-size:11px;color:#cbd5e1;margin-top:2px;" id="drawer-hero-desc">Standard • 3er-Salve</div>
+        <div style="font-size:11px;margin-top:8px;">Level: <b id="drawer-lvl">1</b></div>
+        <div style="font-size:11px;">Schaden: <b id="drawer-dmg">340</b></div>
+        <div style="font-size:11px;">HP: <b id="drawer-hp">2600</b></div>
+      </div>
+      <button type="button" class="upg-action" id="drawer-upg-btn">SCHADEN + (⚡ 40)</button>
+    </div>
+
+    <div class="grid-list" id="drawer-list"></div>
+  </div>
+</div>
+
+<!-- In-Game HUD & Touch -->
+<div id="hud" class="hidden">
+  <div class="hud-tag">KILLS: <span id="g-kills">0</span> | +⚡ <span id="g-cores">0</span> | +💎 <span id="g-gems">0</span></div>
+  <div class="hud-tag">HP: <span id="g-hp">0</span> | SUPER: <span id="g-super">0%</span></div>
+</div>
+
+<div id="touch-ui" class="hidden">
+  <div id="stick-zone"><div id="stick-knob"></div></div>
+  <div class="pad-right">
+    <button type="button" class="g-btn" id="btn-dash">DASH</button>
+    <button type="button" class="g-btn" id="btn-super">SUPER</button>
+    <button type="button" class="g-btn" id="btn-fire">FIRE</button>
+  </div>
+</div>
+
+<div id="gameover" class="hidden">
+  <h2 style="font-size:26px;color:#ffd000;">MATCH BEENDET</h2>
+  <p style="font-size:14px;color:#cbd5e1;" id="go-text"></p>
+  <button type="button" class="play-btn" id="go-lobby-btn">ZUR LOBBY</button>
+</div>
+
+<script>
+const SAVE_KEY = 'volt_clash_brawl_lobby_v1';
+
+// 20 Clasher: Volt ist Standard
+const CLASHERS = [
+  { id: 'volt',   name: 'VOLT',   role: 'Standard • 3er-Salve',    color: '#38bdf8', shot: '#7dd3fc', speed: 245, hp: 2600, dmg: 340, range: 370, spread: 0.16, pellets: 3, reload: 1100, cd: 250, unlock: 'free', cost: 0 },
+  { id: 'titan',  name: 'TITAN',  role: 'Panzer • Breit-Schrot',   color: '#fb7185', shot: '#fda4af', speed: 195, hp: 3900, dmg: 460, range: 240, spread: 0.34, pellets: 4, reload: 1350, cd: 360, unlock: 'core', cost: 60 },
+  { id: 'pulse',  name: 'PULSE',  role: 'Scharfschütze • Strahl',  color: '#facc15', shot: '#fef08a', speed: 230, hp: 2250, dmg: 780, range: 540, spread: 0.01, pellets: 1, reload: 1450, cd: 440, unlock: 'core', cost: 80 },
+  { id: 'spark',  name: 'SPARK',  role: 'Flitzer • Doppel-Blitz',  color: '#22d3ee', shot: '#a5f3fc', speed: 285, hp: 2300, dmg: 310, range: 330, spread: 0.08, pellets: 2, reload: 950,  cd: 210, unlock: 'core', cost: 100 },
+  { id: 'blaze',  name: 'BLAZE',  role: 'Pyro • Fächer-Feuer',     color: '#f97316', shot: '#fdba74', speed: 235, hp: 2800, dmg: 320, range: 290, spread: 0.42, pellets: 5, reload: 1300, cd: 320, unlock: 'gem',  cost: 15 },
+  { id: 'frost',  name: 'FROST',  role: 'Kryo • Präzisions-Eis',   color: '#60a5fa', shot: '#bfdbfe', speed: 230, hp: 2700, dmg: 520, range: 430, spread: 0.04, pellets: 1, reload: 1150, cd: 290, unlock: 'core', cost: 120 },
+  { id: 'viper',  name: 'VIPER',  role: 'Jäger • Schnell-Salve',   color: '#4ade80', shot: '#bbf7d0', speed: 265, hp: 2450, dmg: 290, range: 350, spread: 0.14, pellets: 3, reload: 980,  cd: 200, unlock: 'core', cost: 140 },
+  { id: 'nova',   name: 'NOVA',   role: 'Stern • Plasma-Kugel',    color: '#e879f9', shot: '#f5d0fe', speed: 235, hp: 2650, dmg: 640, range: 410, spread: 0.05, pellets: 1, reload: 1250, cd: 310, unlock: 'gem',  cost: 20 },
+  { id: 'rex',    name: 'REX',    role: 'Brüller • Nah-Wucht',     color: '#ef4444', shot: '#fca5a5', speed: 215, hp: 3600, dmg: 580, range: 220, spread: 0.22, pellets: 3, reload: 1250, cd: 330, unlock: 'core', cost: 165 },
+  { id: 'zen',    name: 'ZEN',    role: 'Mönch • 3er-Klingen',     color: '#34d399', shot: '#a7f3d0', speed: 255, hp: 2750, dmg: 360, range: 360, spread: 0.18, pellets: 3, reload: 1050, cd: 240, unlock: 'core', cost: 190 },
+  { id: 'bolt',   name: 'BOLT-X', role: 'Stürmer • Turbo-Schuss',  color: '#0ea5e9', shot: '#7dd3fc', speed: 275, hp: 2500, dmg: 410, range: 390, spread: 0.07, pellets: 2, reload: 1020, cd: 220, unlock: 'core', cost: 220 },
+  { id: 'shade',  name: 'SHADE',  role: 'Schatten • Nacht-Klinge', color: '#a855f7', shot: '#e9d5ff', speed: 270, hp: 2400, dmg: 470, range: 340, spread: 0.12, pellets: 2, reload: 1040, cd: 230, unlock: 'gem',  cost: 25 },
+  { id: 'forge',  name: 'FORGE',  role: 'Schmied • Schwer-Hammer', color: '#d97706', shot: '#fde68a', speed: 200, hp: 4100, dmg: 690, range: 260, spread: 0.15, pellets: 2, reload: 1450, cd: 390, unlock: 'core', cost: 250 },
+  { id: 'echo',   name: 'ECHO',   role: 'Welle • Resonanz-Salve',  color: '#2dd4bf', shot: '#99f6e4', speed: 250, hp: 2600, dmg: 350, range: 380, spread: 0.20, pellets: 3, reload: 1120, cd: 260, unlock: 'core', cost: 280 },
+  { id: 'flux',   name: 'FLUX',   role: 'Reaktor • Mega-Impuls',   color: '#ec4899', shot: '#fbcfe8', speed: 240, hp: 2850, dmg: 720, range: 440, spread: 0.03, pellets: 1, reload: 1300, cd: 340, unlock: 'gem',  cost: 30 },
+  { id: 'drift',  name: 'DRIFT',  role: 'Racer • Kanten-Schuss',   color: '#84cc16', shot: '#d9f99d', speed: 295, hp: 2350, dmg: 330, range: 350, spread: 0.11, pellets: 2, reload: 960,  cd: 200, unlock: 'core', cost: 320 },
+  { id: 'aegis',  name: 'AEGIS',  role: 'Wächter • Schild-Sturm',  color: '#38bdf8', shot: '#bae6fd', speed: 210, hp: 4200, dmg: 490, range: 310, spread: 0.16, pellets: 3, reload: 1300, cd: 320, unlock: 'core', cost: 360 },
+  { id: 'chrono', name: 'CHRONO', role: 'Zeit • Präzisions-Salve', color: '#818cf8', shot: '#c7d2fe', speed: 255, hp: 2700, dmg: 440, range: 460, spread: 0.06, pellets: 2, reload: 1100, cd: 250, unlock: 'core', cost: 400 },
+  { id: 'vortex', name: 'VORTEX', role: 'Sturm • Wirbel-Schrot',   color: '#14b8a6', shot: '#5eead4', speed: 245, hp: 3100, dmg: 420, range: 280, spread: 0.45, pellets: 5, reload: 1250, cd: 310, unlock: 'gem',  cost: 40 },
+  { id: 'omega',  name: 'OMEGA',  role: 'Apex • König der Arena',  color: '#fbbf24', shot: '#fef08a', speed: 270, hp: 3800, dmg: 620, range: 450, spread: 0.14, pellets: 3, reload: 1020, cd: 220, unlock: 'gem',  cost: 55 }
+];
+
+function getSkins(c) {
+  return [
+    { id: 'base',    name: 'Klassik',      color: c.color,   shot: c.shot,    cost: 0 },
+    { id: 'cyber',   name: 'Cyber Neon',   color: '#00f5d4', shot: '#00bbf9', cost: 12 },
+    { id: 'inferno', name: 'Inferno Gold', color: '#ff5400', shot: '#ffbd00', cost: 20 }
+  ];
+}
+
+function makeDefaultSave() {
+  const unlocked = { volt: true };
+  const levels = {};
+  const trophies = {};
+  const ownedSkins = { volt: ['base'] };
+  const equippedSkin = { volt: 'base' };
+  CLASHERS.forEach(c => {
+    levels[c.id] = 1;
+    trophies[c.id] = c.id === 'volt' ? 45 : 0;
+    if (c.unlock === 'free') {
+      unlocked[c.id] = true;
+      ownedSkins[c.id] = ['base'];
+      equippedSkin[c.id] = 'base';
+    }
+  });
+  return {
+    cores: 160,
+    gems: 30,
+    powerPts: 50,
+    selectedId: 'volt',
+    mode: 'solo',
+    unlocked,
+    levels,
+    trophies,
+    ownedSkins,
+    equippedSkin
+  };
+}
+
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return makeDefaultSave();
+    const p = JSON.parse(raw);
+    const d = makeDefaultSave();
+    return {
+      cores: typeof p.cores === 'number' ? p.cores : d.cores,
+      gems: typeof p.gems === 'number' ? p.gems : d.gems,
+      powerPts: typeof p.powerPts === 'number' ? p.powerPts : d.powerPts,
+      selectedId: CLASHERS.some(x => x.id === p.selectedId) ? p.selectedId : 'volt',
+      mode: p.mode === '2p' ? '2p' : 'solo',
+      unlocked: { ...d.unlocked, ...(p.unlocked || {}) },
+      levels: { ...d.levels, ...(p.levels || {}) },
+      trophies: { ...d.trophies, ...(p.trophies || {}) },
+      ownedSkins: { ...d.ownedSkins, ...(p.ownedSkins || {}) },
+      equippedSkin: { ...d.equippedSkin, ...(p.equippedSkin || {}) }
+    };
+  } catch {
+    return makeDefaultSave();
+  }
+}
+
+let save = loadSave();
+function persist() { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); }
+
+function upgCost(lvl) { return 40 + (lvl - 1) * 35; }
+function scaledStats(c, lvl) {
+  return {
+    dmg: Math.round(c.dmg * (1 + (lvl - 1) * 0.14)),
+    hp: Math.round(c.hp * (1 + (lvl - 1) * 0.08))
+  };
+}
+function activeSkin(c) {
+  const list = getSkins(c);
+  const id = save.equippedSkin[c.id] || 'base';
+  return list.find(s => s.id === id) || list[0];
+}
+
+// Hochformat-Sperre
+let isPortrait = false;
+function checkPortrait() {
+  isPortrait = window.innerHeight > window.innerWidth;
+  document.getElementById('portrait-lock').style.display = isPortrait ? 'flex' : 'none';
+  if (isPortrait) {
+    stick.active = false;
+    stick.dx = 0; stick.dy = 0;
+    firing = false;
+  }
+}
+window.addEventListener('resize', () => { resizeCanvas(); checkPortrait(); });
+window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); checkPortrait(); }, 80));
+
+function drawHeroFigure(ctx, cx, cy, scale, skin) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // Schatten
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.beginPath();
+  ctx.ellipse(0, 32, 24, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Körper
+  ctx.fillStyle = skin.color;
+  ctx.beginPath();
+  ctx.roundRect(-14, -4, 28, 28, 8);
+  ctx.fill();
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+
+  // Kopf
+  ctx.fillStyle = skin.color;
+  ctx.beginPath();
+  ctx.arc(0, -18, 15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Visier
+  ctx.fillStyle = '#07193d';
+  ctx.fillRect(-10, -22, 20, 7);
+  ctx.fillStyle = skin.shot;
+  ctx.fillRect(-6, -20, 12, 3);
+
+  ctx.restore();
+}
+
+function renderLobby() {
+  const c = CLASHERS.find(x => x.id === save.selectedId) || CLASHERS[0];
+  const lvl = save.levels[c.id] || 1;
+  const st = scaledStats(c, lvl);
+  const sk = activeSkin(c);
+  const totalT = Object.values(save.trophies).reduce((a, b) => a + b, 0);
+  const cT = save.trophies[c.id] || 0;
+  const rank = 1 + Math.floor(cT / 25);
+
+  document.getElementById('total-trophies').textContent = totalT;
+  document.getElementById('lob-cores').textContent = save.cores;
+  document.getElementById('lob-gems').textContent = save.gems;
+  document.getElementById('lob-pts').textContent = save.powerPts;
+
+  document.getElementById('hero-rank').textContent = rank;
+  document.getElementById('hero-trophies').textContent = cT;
+  document.getElementById('hero-title').textContent = c.name;
+  document.getElementById('hero-lvl').textContent = lvl;
+  document.getElementById('hero-dmg').textContent = st.dmg;
+  document.getElementById('hero-hp').textContent = st.hp;
+
+  document.getElementById('mode-label').textContent = save.mode === '2p' ? '2P LOKAL' : 'SOLO SHOWDOWN';
+  document.getElementById('mode-sub').textContent = save.mode === '2p' ? 'Tippen für Solo Showdown' : 'Tippen für 2P Lokal';
+
+  const hCanvas = document.getElementById('hero-stage-canvas');
+  const hCtx = hCanvas.getContext('2d');
+  hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+  drawHeroFigure(hCtx, hCanvas.width / 2, hCanvas.height / 2 + 8, 1.35, sk);
+}
+
+let drawerTab = 'clashers';
+function openDrawer(tab) {
+  if (isPortrait) return;
+  drawerTab = tab;
+  document.getElementById('dtab-clashers').classList.toggle('active', tab === 'clashers');
+  document.getElementById('dtab-skins').classList.toggle('active', tab === 'skins');
+  document.getElementById('modal-drawer').classList.remove('hidden');
+  renderDrawer();
+}
+
+function renderDrawer() {
+  const c = CLASHERS.find(x => x.id === save.selectedId) || CLASHERS[0];
+  const lvl = save.levels[c.id] || 1;
+  const st = scaledStats(c, lvl);
+  const unlocked = Boolean(save.unlocked[c.id]);
+  const cost = upgCost(lvl);
+
+  document.getElementById('drawer-hero-name').textContent = c.name;
+  document.getElementById('drawer-hero-desc').textContent = c.role;
+  document.getElementById('drawer-lvl').textContent = lvl;
+  document.getElementById('drawer-dmg').textContent = st.dmg;
+  document.getElementById('drawer-hp').textContent = st.hp;
+
+  const upgBtn = document.getElementById('drawer-upg-btn');
+  if (!unlocked) {
+    upgBtn.textContent = 'NICHT FREIGESCHALTET';
+    upgBtn.disabled = true;
+  } else {
+    upgBtn.textContent = `SCHADEN UPGRADE (⚡ ${cost})`;
+    upgBtn.disabled = save.cores < cost;
+  }
+
+  const list = document.getElementById('drawer-list');
+  list.innerHTML = '';
+
+  if (drawerTab === 'clashers') {
+    CLASHERS.forEach((item, idx) => {
+      const ok = Boolean(save.unlocked[item.id]);
+      const card = document.createElement('div');
+      card.className = `slot-card ${item.id === c.id ? 'active' : ''} ${ok ? '' : 'locked'}`;
+      let tag = `LVL ${save.levels[item.id] || 1} • 🏆 ${save.trophies[item.id] || 0}`;
+      if (!ok) {
+        tag = item.unlock === 'gem' ? `💎 ${item.cost} GEMS` : `⚡ ${item.cost} KERNE`;
+      }
+      card.innerHTML = `
+        <div class="slot-head"><span>${idx + 1}. ${item.name}</span><span class="dot" style="background:${item.color}"></span></div>
+        <div class="slot-sub">${tag}</div>
+      `;
+      card.onclick = () => {
+        if (isPortrait) return;
+        if (ok) {
+          save.selectedId = item.id;
+          persist();
+          renderDrawer();
+          renderLobby();
+        } else if (item.unlock === 'gem' && save.gems >= item.cost) {
+          save.gems -= item.cost;
+          save.unlocked[item.id] = true;
+          save.ownedSkins[item.id] = ['base'];
+          save.equippedSkin[item.id] = 'base';
+          save.selectedId = item.id;
+          persist();
+          renderDrawer();
+          renderLobby();
+        } else if (item.unlock === 'core' && save.cores >= item.cost) {
+          save.cores -= item.cost;
+          save.unlocked[item.id] = true;
+          save.ownedSkins[item.id] = ['base'];
+          save.equippedSkin[item.id] = 'base';
+          save.selectedId = item.id;
+          persist();
+          renderDrawer();
+          renderLobby();
+        } else {
+          save.selectedId = item.id;
+          renderDrawer();
+          renderLobby();
+        }
+      };
+      list.appendChild(card);
+    });
+  } else {
+    const skins = getSkins(c);
+    const owned = save.ownedSkins[c.id] || ['base'];
+    const eq = save.equippedSkin[c.id] || 'base';
+    skins.forEach(s => {
+      const has = owned.includes(s.id);
+      const isEq = eq === s.id;
+      const card = document.createElement('div');
+      card.className = `slot-card ${isEq ? 'active' : ''} ${has ? '' : 'locked'}`;
+      const label = isEq ? 'AUSGERÜSTET' : has ? 'ANLEGEN' : `💎 ${s.cost} GEMS`;
+      card.innerHTML = `
+        <div class="slot-head"><span>${s.name}</span><span class="dot" style="background:${s.color}"></span></div>
+        <div class="slot-sub">${c.name} • ${label}</div>
+      `;
+      card.onclick = () => {
+        if (isPortrait || !unlocked) return;
+        if (has) {
+          save.equippedSkin[c.id] = s.id;
+          persist();
+          renderDrawer();
+          renderLobby();
+        } else if (save.gems >= s.cost) {
+          save.gems -= s.cost;
+          if (!save.ownedSkins[c.id]) save.ownedSkins[c.id] = ['base'];
+          save.ownedSkins[c.id].push(s.id);
+          save.equippedSkin[c.id] = s.id;
+          persist();
+          renderDrawer();
+          renderLobby();
+        }
+      };
+      list.appendChild(card);
+    });
+  }
+}
+
+document.getElementById('open-clashers-btn').onclick = () => openDrawer('clashers');
+document.getElementById('open-upgrade-btn').onclick = () => openDrawer('clashers');
+document.getElementById('open-shop-btn').onclick = () => openDrawer('skins');
+document.getElementById('dtab-clashers').onclick = () => { drawerTab = 'clashers'; document.getElementById('dtab-clashers').classList.add('active'); document.getElementById('dtab-skins').classList.remove('active'); renderDrawer(); };
+document.getElementById('dtab-skins').onclick = () => { drawerTab = 'skins'; document.getElementById('dtab-skins').classList.add('active'); document.getElementById('dtab-clashers').classList.remove('active'); renderDrawer(); };
+document.getElementById('close-drawer-btn').onclick = () => document.getElementById('modal-drawer').classList.add('hidden');
+
+document.getElementById('drawer-upg-btn').onclick = () => {
+  if (isPortrait) return;
+  const c = CLASHERS.find(x => x.id === save.selectedId) || CLASHERS[0];
+  if (!save.unlocked[c.id]) return;
+  const lvl = save.levels[c.id] || 1;
+  const cost = upgCost(lvl);
+  if (save.cores >= cost) {
+    save.cores -= cost;
+    save.levels[c.id] = lvl + 1;
+    persist();
+    renderDrawer();
+    renderLobby();
+  }
+};
+
+document.getElementById('mode-picker').onclick = () => {
+  if (isPortrait) return;
+  save.mode = save.mode === 'solo' ? '2p' : 'solo';
+  persist();
+  renderLobby();
+};
+
+document.getElementById('info-btn').onclick = () => {
+  alert('VOLT CLASH (Querformat)\n• 20 Clasher (Volt ist Standard)\n• Kerne (⚡) erhöhen den Schaden\n• Gems (💎) schalten Skins & Clasher frei\n• Kills bringen Trophäen, Kerne & Gems');
+};
+
+document.getElementById('reset-btn').onclick = () => {
+  if (confirm('Spielstand wirklich zurücksetzen?')) {
+    save = makeDefaultSave();
+    persist();
+    renderLobby();
+  }
+};
+
+// Arena-Gameplay
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W_W = 1600;
+const W_H = 960;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+
+let inGame = false;
+let lastT = 0;
+let kills = 0;
+let gainCores = 0;
+let gainGems = 0;
+let fighters = [];
+let bullets = [];
+let walls = [];
+let crates = [];
+let particles = [];
+let stick = { active: false, id: null, dx: 0, dy: 0 };
+let firing = false;
+
+const stickZone = document.getElementById('stick-zone');
+const stickKnob = document.getElementById('stick-knob');
+const stickMax = 32;
+
+function moveStick(cx, cy) {
+  const r = stickZone.getBoundingClientRect();
+  let dx = cx - (r.left + r.width / 2);
+  let dy = cy - (r.top + r.height / 2);
+  const d = Math.hypot(dx, dy);
+  if (d > stickMax) { dx = (dx / d) * stickMax; dy = (dy / d) * stickMax; }
+  stick.dx = dx / stickMax;
+  stick.dy = dy / stickMax;
+  stickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+
+stickZone.addEventListener('touchstart', e => {
+  if (isPortrait) return;
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  stick.active = true; stick.id = t.identifier;
+  moveStick(t.clientX, t.clientY);
+}, { passive: false });
+
+window.addEventListener('touchmove', e => {
+  if (!stick.active || isPortrait) return;
+  for (const t of e.changedTouches) {
+    if (t.identifier === stick.id) { e.preventDefault(); moveStick(t.clientX, t.clientY); }
+  }
+}, { passive: false });
+
+function stopStick(e) {
+  if (!stick.active) return;
+  for (const t of e.changedTouches) {
+    if (t.identifier === stick.id) {
+      stick.active = false; stick.id = null; stick.dx = 0; stick.dy = 0;
+      stickKnob.style.transform = 'translate(0px, 0px)';
+    }
+  }
+}
+window.addEventListener('touchend', stopStick);
+window.addEventListener('touchcancel', stopStick);
+
+const btnFire = document.getElementById('btn-fire');
+btnFire.addEventListener('touchstart', e => { if (!isPortrait) { e.preventDefault(); firing = true; } }, { passive: false });
+btnFire.addEventListener('touchend', e => { e.preventDefault(); firing = false; });
+
+document.getElementById('btn-dash').addEventListener('touchstart', e => {
+  if (isPortrait) return;
+  e.preventDefault();
+  const p1 = fighters.find(f => f.ctrl === 'p1');
+  if (p1 && p1.alive && p1.dashCd <= 0) { p1.dashT = 0.15; p1.dashCd = 1.5; }
+}, { passive: false });
+
+document.getElementById('btn-super').addEventListener('touchstart', e => {
+  if (isPortrait) return;
+  e.preventDefault();
+  const p1 = fighters.find(f => f.ctrl === 'p1');
+  if (p1 && p1.alive && p1.superP >= 100) {
+    p1.superP = 0;
+    for (let i = 0; i < 8; i++) {
+      const a = p1.angle + (i / 8) * Math.PI * 2;
+      bullets.push({
+        owner: p1.id, x: p1.x + Math.cos(a) * 20, y: p1.y + Math.sin(a) * 20,
+        vx: Math.cos(a) * 580, vy: Math.sin(a) * 580,
+        dmg: Math.round(p1.dmg * 0.9), dist: p1.range * 1.2, color: '#ffd000', r: 7, isSuper: true
+      });
+    }
+  }
+}, { passive: false });
+
+function setupArena() {
+  walls = [
+    { x: 360, y: 210, w: 110, h: 44 },
+    { x: 1130, y: 210, w: 110, h: 44 },
+    { x: 360, y: 706, w: 110, h: 44 },
+    { x: 1130, y: 706, w: 110, h: 44 },
+    { x: 730, y: 420, w: 140, h: 44 }
+  ];
+  crates = [
+    { x: 650, y: 300, w: 40, h: 40, hp: 900 },
+    { x: 910, y: 300, w: 40, h: 40, hp: 900 },
+    { x: 650, y: 620, w: 40, h: 40, hp: 900 },
+    { x: 910, y: 620, w: 40, h: 40, hp: 900 }
+  ];
+  bullets = [];
+  particles = [];
+}
+
+function makeUnit(id, x, y, base, lvl, skin, ctrl, bot) {
+  const st = scaledStats(base, lvl);
+  return {
+    id, name: bot ? `BOT-${id}` : base.name,
+    color: bot ? '#f97316' : skin.color,
+    shot: bot ? '#fdba74' : skin.shot,
+    x, y, r: 18, angle: 0,
+    speed: base.speed, maxHp: st.hp, hp: st.hp, dmg: st.dmg,
+    range: base.range, spread: base.spread, pellets: base.pellets,
+    reloadMs: base.reload, cdMs: base.cd,
+    ammo: 3, reloadT: 0, fireT: 0, dashT: 0, dashCd: 0, superP: 0,
+    ctrl, bot, aiT: 0, aiDir: { x: 0, y: 0 }, alive: true, respT: 0
+  };
+}
+
+function startMatch() {
+  if (isPortrait) return;
+  if (!save.unlocked[save.selectedId]) { save.selectedId = 'volt'; persist(); }
+  setupArena();
+  kills = 0; gainCores = 0; gainGems = 0; fighters = [];
+
+  const chosen = CLASHERS.find(x => x.id === save.selectedId) || CLASHERS[0];
+  const lvl = save.levels[chosen.id] || 1;
+  const sk = activeSkin(chosen);
+  fighters.push(makeUnit(1, 250, 300, chosen, lvl, sk, 'p1', false));
+
+  if (save.mode === '2p') {
+    const t = CLASHERS[1];
+    fighters.push(makeUnit(2, 1340, 680, t, 1, getSkins(t)[0], 'p2', false));
+    fighters.push(makeUnit(3, 1340, 250, CLASHERS[0], 1, getSkins(CLASHERS[0])[0], 'bot', true));
+  } else {
+    const sp = [[1340, 250], [1340, 680], [250, 680], [800, 140]];
+    sp.forEach((pos, idx) => {
+      const b = CLASHERS[(idx + 1) % CLASHERS.length];
+      fighters.push(makeUnit(idx + 2, pos[0], pos[1], b, 1, getSkins(b)[0], 'bot', true));
+    });
+  }
+
+  document.getElementById('lobby').classList.add('hidden');
+  document.getElementById('modal-drawer').classList.add('hidden');
+  document.getElementById('gameover').classList.add('hidden');
+  document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('touch-ui').classList.remove('hidden');
+
+  inGame = true;
+  lastT = performance.now();
+  requestAnimationFrame(gameLoop);
+}
+
+function collideObs(u) {
+  u.x = Math.max(u.r + 10, Math.min(W_W - u.r - 10, u.x));
+  u.y = Math.max(u.r + 10, Math.min(W_H - u.r - 10, u.y));
+  for (const ob of [...walls, ...crates]) {
+    const nx = Math.max(ob.x, Math.min(u.x, ob.x + ob.w));
+    const ny = Math.max(ob.y, Math.min(u.y, ob.y + ob.h));
+    const dx = u.x - nx, dy = u.y - ny;
+    const d = Math.hypot(dx, dy);
+    if (d < u.r && d > 0.001) {
+      u.x += (dx / d) * (u.r - d);
+      u.y += (dy / d) * (u.r - d);
+    }
+  }
+}
+
+function shootUnit(u) {
+  if (!u.alive || u.ammo < 1 || u.fireT > 0) return;
+  u.ammo -= 1;
+  u.fireT = u.cdMs / 1000;
+  for (let i = 0; i < u.pellets; i++) {
+    const off = u.pellets === 1 ? 0 : ((i / (u.pellets - 1)) - 0.5) * u.spread;
+    const a = u.angle + off;
+    const spd = u.range > 480 ? 720 : 540;
+    bullets.push({
+      owner: u.id, x: u.x + Math.cos(a) * 20, y: u.y + Math.sin(a) * 20,
+      vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+      dmg: u.dmg, dist: u.range, color: u.shot, r: 5.5, isSuper: false
+    });
+  }
+}
+
+function stepUnit(u, dt) {
+  if (!u.alive) {
+    u.respT -= dt;
+    if (u.respT <= 0) {
+      u.alive = true; u.hp = u.maxHp; u.ammo = 3;
+      u.x = 260 + Math.random() * 1000; u.y = 200 + Math.random() * 520;
+      collideObs(u);
+    }
+    return;
+  }
+  u.fireT = Math.max(0, u.fireT - dt);
+  u.dashT = Math.max(0, u.dashT - dt);
+  u.dashCd = Math.max(0, u.dashCd - dt);
+
+  if (u.ammo < 3) {
+    u.reloadT += dt * 1000;
+    if (u.reloadT >= u.reloadMs) { u.reloadT = 0; u.ammo += 1; }
+  }
+
+  let mx = 0, my = 0, want = false;
+  if (u.ctrl === 'p1') {
+    if (stick.active) { mx = stick.dx; my = stick.dy; }
+    const len = Math.hypot(mx, my);
+    if (len > 1) { mx /= len; my /= len; }
+    if (len > 0.15) u.angle = Math.atan2(my, mx);
+    if (firing) want = true;
+  } else {
+    u.aiT -= dt;
+    if (u.aiT <= 0) { u.aiT = 0.5 + Math.random() * 0.7; const a = Math.random() * Math.PI * 2; u.aiDir = { x: Math.cos(a), y: Math.sin(a) }; }
+    mx = u.aiDir.x; my = u.aiDir.y;
+    let near = null, bd = 9999;
+    for (const o of fighters) {
+      if (o.id !== u.id && o.alive) {
+        const d = Math.hypot(o.x - u.x, o.y - u.y);
+        if (d < bd) { bd = d; near = o; }
+      }
+    }
+    if (near && bd < u.range + 80) {
+      u.angle = Math.atan2(near.y - u.y, near.x - u.x);
+      if (u.ammo >= 2) want = true;
+    } else if (Math.hypot(mx, my) > 0.1) {
+      u.angle = Math.atan2(my, mx);
+    }
+  }
+
+  const sp = u.speed * (u.dashT > 0 ? 2.5 : 1);
+  u.x += mx * sp * dt;
+  u.y += my * sp * dt;
+  collideObs(u);
+  if (want) shootUnit(u);
+}
+
+function stepBullets(dt, p1) {
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const b = bullets[i];
+    const dx = b.vx * dt, dy = b.vy * dt;
+    b.x += dx; b.y += dy; b.dist -= Math.hypot(dx, dy);
+    let gone = b.dist <= 0 || b.x < 0 || b.x > W_W || b.y < 0 || b.y > W_H;
+
+    if (!gone) {
+      for (const w of walls) {
+        const nx = Math.max(w.x, Math.min(b.x, w.x + w.w));
+        const ny = Math.max(w.y, Math.min(b.y, w.y + w.h));
+        if (Math.hypot(b.x - nx, b.y - ny) < b.r) { gone = true; break; }
+      }
+    }
+    if (!gone) {
+      for (let c = crates.length - 1; c >= 0; c--) {
+        const cr = crates[c];
+        const nx = Math.max(cr.x, Math.min(b.x, cr.x + cr.w));
+        const ny = Math.max(cr.y, Math.min(b.y, cr.y + cr.h));
+        if (Math.hypot(b.x - nx, b.y - ny) < b.r) {
+          cr.hp -= b.dmg;
+          if (cr.hp <= 0) { crates.splice(c, 1); if (b.owner === p1.id) gainCores += 10; }
+          gone = true; break;
+        }
+      }
+    }
+    if (!gone) {
+      for (const t of fighters) {
+        if (!t.alive || t.id === b.owner) continue;
+        if (Math.hypot(t.x - b.x, t.y - b.y) < t.r + b.r) {
+          t.hp -= b.dmg;
+          const atk = fighters.find(x => x.id === b.owner);
+          if (atk && !b.isSuper) atk.superP = Math.min(100, atk.superP + 25);
+          if (t.hp <= 0) {
+            t.alive = false; t.respT = 4;
+            if (b.owner === p1.id) {
+              kills += 1;
+              gainCores += 15;
+              if (kills % 3 === 0) gainGems += 3;
+            }
+          }
+          gone = true; break;
+        }
+      }
+    }
+    if (gone) bullets.splice(i, 1);
+  }
+}
+
+function drawGame(camX, camY) {
+  ctx.fillStyle = '#081836';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.translate(-camX, -camY);
+
+  ctx.fillStyle = '#10254d';
+  ctx.fillRect(0, 0, W_W, W_H);
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  for (let x = 0; x <= W_W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, W_H); ctx.stroke(); }
+  for (let y = 0; y <= W_H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W_W, y); ctx.stroke(); }
+
+  for (const w of walls) {
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(w.x, w.y, w.w, w.h);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(w.x, w.y, w.w, w.h);
+  }
+  for (const cr of crates) {
+    ctx.fillStyle = '#92400e'; ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(cr.x, cr.y, cr.w, cr.h);
+  }
+  for (const b of bullets) {
+    ctx.fillStyle = b.color;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const f of fighters) {
+    if (!f.alive) continue;
+    ctx.fillStyle = f.color;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+    const bw = 40;
+    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+    ctx.fillRect(f.x - bw / 2, f.y - f.r - 14, bw, 5);
+    ctx.fillStyle = f.ctrl === 'p1' ? '#4ade80' : '#f87171';
+    ctx.fillRect(f.x - bw / 2, f.y - f.r - 14, bw * Math.max(0, f.hp / f.maxHp), 5);
+  }
+  ctx.restore();
+}
+
+function gameLoop(now) {
+  if (!inGame) return;
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  if (!isPortrait) {
+    const p1 = fighters.find(f => f.ctrl === 'p1');
+    if (!p1) return;
+    for (const f of fighters) stepUnit(f, dt);
+    stepBullets(dt, p1);
+
+    const camX = Math.max(0, Math.min(W_W - canvas.width, p1.x - canvas.width / 2));
+    const camY = Math.max(0, Math.min(W_H - canvas.height, p1.y - canvas.height / 2));
+    drawGame(camX, camY);
+
+    document.getElementById('g-kills').textContent = kills;
+    document.getElementById('g-cores').textContent = gainCores;
+    document.getElementById('g-gems').textContent = gainGems;
+    document.getElementById('g-hp').textContent = Math.max(0, Math.round(p1.hp));
+    document.getElementById('g-super').textContent = `${Math.floor(p1.superP)}%`;
+
+    if (kills >= 6 || (!p1.alive && p1.respT > 3.2)) {
+      inGame = false;
+      const earnedT = kills * 6;
+      save.cores += gainCores;
+      save.gems += gainGems;
+      save.powerPts += kills * 5;
+      save.trophies[save.selectedId] = (save.trophies[save.selectedId] || 0) + earnedT;
+      persist();
+
+      document.getElementById('hud').classList.add('hidden');
+      document.getElementById('touch-ui').classList.add('hidden');
+      document.getElementById('gameover').classList.remove('hidden');
+      document.getElementById('go-text').textContent =
+        `Kills: ${kills} • +🏆 ${earnedT} • +⚡ ${gainCores} • +💎 ${gainGems}`;
+      return;
+    }
+  }
+  requestAnimationFrame(gameLoop);
+}
+
+document.getElementById('play-btn').onclick = startMatch;
+document.getElementById('go-lobby-btn').onclick = () => {
+  if (isPortrait) return;
+  document.getElementById('gameover').classList.add('hidden');
+  document.getElementById('lobby').classList.remove('hidden');
+  renderLobby();
+};
+
+checkPortrait();
+renderLobby();
+</script>
+</body>
+</html>
