@@ -9,9 +9,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
   html, body {
@@ -21,7 +18,19 @@
     color: #ffffff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow: hidden;
-    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* Textfelder auf iOS Safari wieder normal tipp- und bearbeitbar machen */
+  input, textarea {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    touch-action: manipulation !important;
+    pointer-events: auto !important;
+  }
+  button {
+    touch-action: manipulation;
+    cursor: pointer;
   }
   canvas {
     position: fixed;
@@ -30,6 +39,7 @@
     height: 100dvh;
     display: block;
     z-index: 1;
+    touch-action: none;
   }
 
   /* Hochformat gesperrt */
@@ -69,14 +79,14 @@
   .auth-box {
     width: 100%;
     max-width: 680px;
-    background: rgba(7, 19, 48, 0.92);
-    border: 2px solid rgba(255, 208, 0, 0.45);
+    background: rgba(7, 19, 48, 0.94);
+    border: 2px solid rgba(255, 208, 0, 0.5);
     border-radius: 18px;
-    padding: 14px 18px;
+    padding: 12px 16px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
   }
   .auth-title {
     grid-column: 1 / -1;
@@ -84,30 +94,28 @@
     justify-content: space-between;
     align-items: center;
   }
-  .auth-title h1 { font-size: 22px; font-weight: 900; color: #ffd000; letter-spacing: 1.5px; }
-  .auth-title span { font-size: 11px; color: #93c5fd; font-weight: 700; }
+  .auth-title h1 { font-size: 20px; font-weight: 900; color: #ffd000; letter-spacing: 1.5px; }
+  .auth-title span { font-size: 11px; color: #93c5fd; font-weight: 800; }
 
   .auth-col {
-    background: rgba(15, 32, 74, 0.75);
-    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(15, 32, 74, 0.8);
+    border: 1px solid rgba(255,255,255,0.16);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 9px 11px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
-  .auth-col h3 { font-size: 13px; color: #7dd3fc; font-weight: 900; }
+  .auth-col h3 { font-size: 12px; color: #7dd3fc; font-weight: 900; }
   .inp {
     width: 100%;
     background: #071329;
-    border: 1.5px solid rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.28);
     border-radius: 9px;
-    padding: 7px 10px;
+    padding: 8px 10px;
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
     outline: none;
-    user-select: text;
-    -webkit-user-select: text;
   }
   .inp:focus { border-color: #ffd000; }
   .btn-gold {
@@ -115,24 +123,22 @@
     color: #111827;
     border: none;
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     font-weight: 900;
-    font-size: 12px;
-    cursor: pointer;
+    font-size: 11.5px;
   }
   .btn-blue {
     background: linear-gradient(180deg, #38bdf8, #2563eb);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     font-weight: 900;
-    font-size: 12px;
-    cursor: pointer;
+    font-size: 11.5px;
   }
   .acc-slot {
-    background: rgba(7, 19, 48, 0.85);
-    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(7, 19, 48, 0.88);
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 9px;
     padding: 6px 8px;
     display: flex;
@@ -140,7 +146,7 @@
     align-items: center;
     font-size: 11px;
   }
-  .auth-msg { grid-column: 1 / -1; font-size: 11px; color: #fda4af; font-weight: 700; min-height: 14px; }
+  .auth-msg { grid-column: 1 / -1; font-size: 11px; color: #fda4af; font-weight: 800; min-height: 14px; }
 
   /* Brawl-Lobby */
   #lobby {
@@ -209,7 +215,6 @@
     padding: 4px 8px;
     font-size: 10px;
     font-weight: 900;
-    cursor: pointer;
   }
 
   .main-stage {
@@ -230,7 +235,6 @@
     font-weight: 900;
     font-size: 9.5px;
     letter-spacing: 0.4px;
-    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -256,14 +260,14 @@
     font-weight: 900;
     color: #ffd000;
   }
-  #hero-stage-canvas { position: static; width: 148px; height: 124px; }
+  #hero-stage-canvas { position: static; width: 148px; height: 120px; }
   .hero-label { font-size: 15px; font-weight: 900; letter-spacing: 1px; }
   .hero-mini-stats { display: flex; gap: 6px; font-size: 10px; font-weight: 800; }
   .hero-mini-stats span { background: rgba(8, 22, 54, 0.78); padding: 2px 7px; border-radius: 7px; }
 
   .bottom-bar {
     display: grid;
-    grid-template-columns: 165px 1fr 125px;
+    grid-template-columns: 175px 1fr 125px;
     align-items: center;
     gap: 8px;
   }
@@ -275,7 +279,6 @@
     color: #111827;
     font-weight: 900;
     font-size: 10px;
-    cursor: pointer;
   }
   .pass-track { margin-top: 3px; height: 6px; background: rgba(0,0,0,0.35); border-radius: 99px; overflow: hidden; }
   .pass-fill { height: 100%; width: 0%; background: #fef08a; transition: width 0.2s; }
@@ -285,7 +288,6 @@
     border: 2px solid rgba(255, 255, 255, 0.28);
     border-radius: 11px;
     padding: 5px 10px;
-    cursor: pointer;
     text-align: center;
   }
   .mode-title { font-size: 12px; font-weight: 900; color: #fff; }
@@ -299,17 +301,15 @@
     color: #111827;
     font-size: 16px;
     font-weight: 900;
-    cursor: pointer;
     box-shadow: 0 4px 0 #b45309;
   }
-  .play-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b45309; }
 
-  /* Drawer für Clasher, Skin-Shop, Volt Pass & Freunde/Chat */
+  /* Drawer */
   #modal-drawer {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: rgba(5, 12, 29, 0.95);
+    background: rgba(5, 12, 29, 0.96);
     padding:
       max(8px, env(safe-area-inset-top))
       max(12px, env(safe-area-inset-right))
@@ -329,7 +329,6 @@
     border-radius: 9px;
     font-weight: 800;
     font-size: 11px;
-    cursor: pointer;
   }
   .d-tab.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
   .close-btn {
@@ -340,7 +339,6 @@
     border-radius: 9px;
     font-weight: 900;
     font-size: 11px;
-    cursor: pointer;
   }
 
   .drawer-body {
@@ -368,7 +366,6 @@
     border-radius: 9px;
     font-weight: 900;
     font-size: 10.5px;
-    cursor: pointer;
   }
   .upg-action:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -384,18 +381,18 @@
     border: 1.5px solid rgba(255,255,255,0.14);
     border-radius: 10px;
     padding: 7px 8px;
-    cursor: pointer;
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
   .slot-card.active { border-color: #ffd000; background: #1c3569; }
+  .slot-card.ready  { border-color: #4ade80; background: #133b2e; }
   .slot-card.locked { opacity: 0.78; border-style: dashed; }
   .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; }
   .dot { width: 9px; height: 9px; border-radius: 50%; }
   .slot-sub { font-size: 10px; color: #cbd5e1; }
 
-  /* Freunde & Freunde-Chat Layout */
+  /* Freunde & Freunde-Chat */
   .friends-layout {
     flex: 1;
     display: grid;
@@ -423,7 +420,6 @@
     justify-content: space-between;
     align-items: center;
     font-size: 11px;
-    cursor: pointer;
   }
   .friend-row.selected { border-color: #ffd000; background: #223f7d; }
   .chat-log {
@@ -442,7 +438,7 @@
   .msg-them { align-self: flex-start; background: #1e293b; color: #e2e8f0; }
   .chat-send-row { display: flex; gap: 6px; }
 
-  /* In-Game HUD & Touch */
+  /* In-Game HUD & Dual-Stick Touch */
   #hud {
     position: fixed;
     top: max(7px, env(safe-area-inset-top));
@@ -461,26 +457,27 @@
     border-radius: 999px;
     padding: 4px 10px;
   }
-  #touch-ui { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+  #touch-ui { position: fixed; inset: 0; z-index: 15; pointer-events: none; touch-action: none; }
   #stick-zone {
     position: fixed;
     left: max(18px, env(safe-area-inset-left));
     bottom: max(14px, env(safe-area-inset-bottom));
-    width: 108px;
-    height: 108px;
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
     background: rgba(8, 22, 54, 0.45);
     border: 2px solid rgba(255,255,255,0.35);
     pointer-events: auto;
+    touch-action: none;
   }
   #stick-knob {
     position: absolute;
-    left: 31px;
-    top: 31px;
+    left: 33px;
+    top: 33px;
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: rgba(255, 208, 0, 0.88);
+    background: rgba(255, 208, 0, 0.9);
   }
   .pad-right {
     position: fixed;
@@ -490,6 +487,32 @@
     align-items: flex-end;
     gap: 10px;
     pointer-events: auto;
+    touch-action: none;
+  }
+  #aim-zone {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.35);
+    border: 2.5px solid #fca5a5;
+    touch-action: none;
+  }
+  #aim-knob {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ef4444;
+    border: 2px solid #fff;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .g-btn {
     border-radius: 50%;
@@ -498,11 +521,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    touch-action: none;
   }
-  #btn-fire  { width: 72px; height: 72px; background: #ef4444; color: #fff; font-size: 12px; }
-  #btn-super { width: 52px; height: 52px; background: #ffd000; color: #111; font-size: 10px; }
-  #btn-dash  { width: 46px; height: 46px; background: #38bdf8; color: #111; font-size: 10px; }
+  #btn-super { width: 54px; height: 54px; background: #ffd000; color: #111; font-size: 10px; }
+  #btn-dash  { width: 48px; height: 48px; background: #38bdf8; color: #111; font-size: 10px; }
 
   #gameover {
     position: fixed;
@@ -528,7 +550,7 @@
 
 <canvas id="c"></canvas>
 
-<!-- Start: Login & Account-Erstellung (maximal 2 Accounts pro Gerät) -->
+<!-- Start: Login & Account-Erstellung (max 2 Accounts pro Gerät) -->
 <div id="auth-screen">
   <div class="auth-box">
     <div class="auth-title">
@@ -538,12 +560,15 @@
 
     <div class="auth-col">
       <h3>LOGIN &amp; NEUER ACCOUNT</h3>
-      <input type="text" class="inp" id="auth-user" placeholder="Spielername (z. B. LeonVolt)" maxlength="16" />
+      <input type="text" class="inp" id="auth-user" placeholder="Name eingeben..." maxlength="16" autocomplete="off" />
       <input type="password" class="inp" id="auth-pass" placeholder="Passwort (min. 4 Zeichen)" maxlength="24" />
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:6px;">
         <button type="button" class="btn-blue" style="flex:1;" id="btn-login">EINLOGGEN</button>
-        <button type="button" class="btn-gold" style="flex:1;" id="btn-register">ACCOUNT ERSTELLEN</button>
+        <button type="button" class="btn-gold" style="flex:1;" id="btn-register">ERSTELLEN</button>
       </div>
+      <button type="button" class="btn-gold" id="btn-quick-acc" style="background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;">
+        ⚡ SCHNELL-ACCOUNT STARTEN (1-KLICK)
+      </button>
     </div>
 
     <div class="auth-col">
@@ -583,7 +608,7 @@
 
     <div class="center-hero">
       <div class="hero-rank-banner">RANG <span id="hero-rank">1</span> • 🏆 <span id="hero-trophies">0</span></div>
-      <canvas id="hero-stage-canvas" width="148" height="124"></canvas>
+      <canvas id="hero-stage-canvas" width="148" height="120"></canvas>
       <div class="hero-label" id="hero-title">VOLT</div>
       <div class="hero-mini-stats">
         <span>LVL <b id="hero-lvl">1</b></span>
@@ -600,20 +625,20 @@
 
   <div class="bottom-bar">
     <div class="pass-box" id="pass-bar-click">
-      <div>VOLT PASS • STUFE <span id="pass-lvl">1</span>/10</div>
+      <div>VOLT PASS • STUFE <span id="pass-lvl">0</span>/10 (<span id="pass-xp-mini">0</span> XP)</div>
       <div class="pass-track"><div class="pass-fill" id="pass-fill"></div></div>
     </div>
 
     <div class="mode-picker" id="mode-picker">
       <div class="mode-title" id="mode-label">SOLO SHOWDOWN</div>
-      <div class="mode-sub" id="mode-sub">Tippen für 2P Lokal</div>
+      <div class="mode-sub" id="mode-sub">Auto-Aim + Ziel-Stick aktiv</div>
     </div>
 
     <button type="button" class="play-btn" id="play-btn">PLAY</button>
   </div>
 </div>
 
-<!-- Drawer für Clasher, Skin-Shop, Volt Pass & Freunde/Chat -->
+<!-- Drawer -->
 <div id="modal-drawer" class="hidden">
   <div class="drawer-top">
     <div class="drawer-tabs">
@@ -659,7 +684,7 @@
   </div>
 </div>
 
-<!-- In-Game HUD & Touch -->
+<!-- In-Game HUD & Dual-Stick -->
 <div id="hud" class="hidden">
   <div class="hud-tag">KILLS: <span id="g-kills">0</span> | +⚡ <span id="g-cores">0</span> | +💎 <span id="g-gems">0</span></div>
   <div class="hud-tag">HP: <span id="g-hp">0</span> | SUPER: <span id="g-super">0%</span></div>
@@ -670,7 +695,7 @@
   <div class="pad-right">
     <button type="button" class="g-btn" id="btn-dash">DASH</button>
     <button type="button" class="g-btn" id="btn-super">SUPER</button>
-    <button type="button" class="g-btn" id="btn-fire">FIRE</button>
+    <div id="aim-zone"><div id="aim-knob">FIRE</div></div>
   </div>
 </div>
 
@@ -681,55 +706,52 @@
 </div>
 
 <script>
-const DEVICE_STORE_KEY = 'volt_clash_device_accounts_v2';
+const DEVICE_STORE_KEY = 'volt_clash_device_accounts_v3';
 const MAX_ACCOUNTS_PER_DEVICE = 2;
 
-// 20 Clasher: Volt ist Standard, Preise sind hoch damit man lange sammelt
 const CLASHERS = [
-  { id: 'volt',   name: 'VOLT',   role: 'Standard • 3er-Salve',    color: '#38bdf8', shot: '#7dd3fc', speed: 245, hp: 2600, dmg: 340, range: 370, spread: 0.16, pellets: 3, reload: 1100, cd: 250, unlock: 'free', cost: 0 },
-  { id: 'titan',  name: 'TITAN',  role: 'Panzer • Breit-Schrot',   color: '#fb7185', shot: '#fda4af', speed: 195, hp: 3900, dmg: 460, range: 240, spread: 0.34, pellets: 4, reload: 1350, cd: 360, unlock: 'core', cost: 450 },
-  { id: 'pulse',  name: 'PULSE',  role: 'Scharfschütze • Strahl',  color: '#facc15', shot: '#fef08a', speed: 230, hp: 2250, dmg: 780, range: 540, spread: 0.01, pellets: 1, reload: 1450, cd: 440, unlock: 'core', cost: 650 },
-  { id: 'spark',  name: 'SPARK',  role: 'Flitzer • Doppel-Blitz',  color: '#22d3ee', shot: '#a5f3fc', speed: 285, hp: 2300, dmg: 310, range: 330, spread: 0.08, pellets: 2, reload: 950,  cd: 210, unlock: 'core', cost: 850 },
-  { id: 'blaze',  name: 'BLAZE',  role: 'Pyro • Fächer-Feuer',     color: '#f97316', shot: '#fdba74', speed: 235, hp: 2800, dmg: 320, range: 290, spread: 0.42, pellets: 5, reload: 1300, cd: 320, unlock: 'gem',  cost: 80 },
-  { id: 'frost',  name: 'FROST',  role: 'Kryo • Präzisions-Eis',   color: '#60a5fa', shot: '#bfdbfe', speed: 230, hp: 2700, dmg: 520, range: 430, spread: 0.04, pellets: 1, reload: 1150, cd: 290, unlock: 'core', cost: 1100 },
-  { id: 'viper',  name: 'VIPER',  role: 'Jäger • Schnell-Salve',   color: '#4ade80', shot: '#bbf7d0', speed: 265, hp: 2450, dmg: 290, range: 350, spread: 0.14, pellets: 3, reload: 980,  cd: 200, unlock: 'core', cost: 1350 },
-  { id: 'nova',   name: 'NOVA',   role: 'Stern • Plasma-Kugel',    color: '#e879f9', shot: '#f5d0fe', speed: 235, hp: 2650, dmg: 640, range: 410, spread: 0.05, pellets: 1, reload: 1250, cd: 310, unlock: 'gem',  cost: 120 },
-  { id: 'rex',    name: 'REX',    role: 'Brüller • Nah-Wucht',     color: '#ef4444', shot: '#fca5a5', speed: 215, hp: 3600, dmg: 580, range: 220, spread: 0.22, pellets: 3, reload: 1250, cd: 330, unlock: 'core', cost: 1650 },
-  { id: 'zen',    name: 'ZEN',    role: 'Mönch • 3er-Klingen',     color: '#34d399', shot: '#a7f3d0', speed: 255, hp: 2750, dmg: 360, range: 360, spread: 0.18, pellets: 3, reload: 1050, cd: 240, unlock: 'core', cost: 1950 },
-  { id: 'bolt',   name: 'BOLT-X', role: 'Stürmer • Turbo-Schuss',  color: '#0ea5e9', shot: '#7dd3fc', speed: 275, hp: 2500, dmg: 410, range: 390, spread: 0.07, pellets: 2, reload: 1020, cd: 220, unlock: 'core', cost: 2300 },
-  { id: 'shade',  name: 'SHADE',  role: 'Schatten • Nacht-Klinge', color: '#a855f7', shot: '#e9d5ff', speed: 270, hp: 2400, dmg: 470, range: 340, spread: 0.12, pellets: 2, reload: 1040, cd: 230, unlock: 'gem',  cost: 165 },
-  { id: 'forge',  name: 'FORGE',  role: 'Schmied • Schwer-Hammer', color: '#d97706', shot: '#fde68a', speed: 200, hp: 4100, dmg: 690, range: 260, spread: 0.15, pellets: 2, reload: 1450, cd: 390, unlock: 'core', cost: 2700 },
-  { id: 'echo',   name: 'ECHO',   role: 'Welle • Resonanz-Salve',  color: '#2dd4bf', shot: '#99f6e4', speed: 250, hp: 2600, dmg: 350, range: 380, spread: 0.20, pellets: 3, reload: 1120, cd: 260, unlock: 'core', cost: 3100 },
-  { id: 'flux',   name: 'FLUX',   role: 'Reaktor • Mega-Impuls',   color: '#ec4899', shot: '#fbcfe8', speed: 240, hp: 2850, dmg: 720, range: 440, spread: 0.03, pellets: 1, reload: 1300, cd: 340, unlock: 'gem',  cost: 210 },
-  { id: 'drift',  name: 'DRIFT',  role: 'Racer • Kanten-Schuss',   color: '#84cc16', shot: '#d9f99d', speed: 295, hp: 2350, dmg: 330, range: 350, spread: 0.11, pellets: 2, reload: 960,  cd: 200, unlock: 'core', cost: 3600 },
-  { id: 'aegis',  name: 'AEGIS',  role: 'Wächter • Schild-Sturm',  color: '#38bdf8', shot: '#bae6fd', speed: 210, hp: 4200, dmg: 490, range: 310, spread: 0.16, pellets: 3, reload: 1300, cd: 320, unlock: 'core', cost: 4200 },
-  { id: 'chrono', name: 'CHRONO', role: 'Zeit • Präzisions-Salve', color: '#818cf8', shot: '#c7d2fe', speed: 255, hp: 2700, dmg: 440, range: 460, spread: 0.06, pellets: 2, reload: 1100, cd: 250, unlock: 'core', cost: 4900 },
-  { id: 'vortex', name: 'VORTEX', role: 'Sturm • Wirbel-Schrot',   color: '#14b8a6', shot: '#5eead4', speed: 245, hp: 3100, dmg: 420, range: 280, spread: 0.45, pellets: 5, reload: 1250, cd: 310, unlock: 'gem',  cost: 280 },
-  { id: 'omega',  name: 'OMEGA',  role: 'Apex • König der Arena',  color: '#fbbf24', shot: '#fef08a', speed: 270, hp: 3800, dmg: 620, range: 450, spread: 0.14, pellets: 3, reload: 1020, cd: 220, unlock: 'gem',  cost: 420 }
+  { id: 'volt',   name: 'VOLT',   role: 'Standard • 3er-Salve',    color: '#38bdf8', shot: '#7dd3fc', speed: 245, hp: 2600, dmg: 360, range: 410, spread: 0.14, pellets: 3, reload: 1050, cd: 230, unlock: 'free', cost: 0 },
+  { id: 'titan',  name: 'TITAN',  role: 'Panzer • Breit-Schrot',   color: '#fb7185', shot: '#fda4af', speed: 195, hp: 3900, dmg: 460, range: 270, spread: 0.30, pellets: 4, reload: 1300, cd: 340, unlock: 'core', cost: 450 },
+  { id: 'pulse',  name: 'PULSE',  role: 'Scharfschütze • Strahl',  color: '#facc15', shot: '#fef08a', speed: 230, hp: 2250, dmg: 780, range: 560, spread: 0.01, pellets: 1, reload: 1400, cd: 420, unlock: 'core', cost: 650 },
+  { id: 'spark',  name: 'SPARK',  role: 'Flitzer • Doppel-Blitz',  color: '#22d3ee', shot: '#a5f3fc', speed: 285, hp: 2300, dmg: 320, range: 360, spread: 0.08, pellets: 2, reload: 950,  cd: 210, unlock: 'core', cost: 850 },
+  { id: 'blaze',  name: 'BLAZE',  role: 'Pyro • Fächer-Feuer',     color: '#f97316', shot: '#fdba74', speed: 235, hp: 2800, dmg: 330, range: 320, spread: 0.38, pellets: 5, reload: 1250, cd: 300, unlock: 'gem',  cost: 80 },
+  { id: 'frost',  name: 'FROST',  role: 'Kryo • Präzisions-Eis',   color: '#60a5fa', shot: '#bfdbfe', speed: 230, hp: 2700, dmg: 520, range: 450, spread: 0.04, pellets: 1, reload: 1150, cd: 280, unlock: 'core', cost: 1100 },
+  { id: 'viper',  name: 'VIPER',  role: 'Jäger • Schnell-Salve',   color: '#4ade80', shot: '#bbf7d0', speed: 265, hp: 2450, dmg: 300, range: 380, spread: 0.14, pellets: 3, reload: 980,  cd: 200, unlock: 'core', cost: 1350 },
+  { id: 'nova',   name: 'NOVA',   role: 'Stern • Plasma-Kugel',    color: '#e879f9', shot: '#f5d0fe', speed: 235, hp: 2650, dmg: 640, range: 430, spread: 0.05, pellets: 1, reload: 1250, cd: 310, unlock: 'gem',  cost: 120 },
+  { id: 'rex',    name: 'REX',    role: 'Brüller • Nah-Wucht',     color: '#ef4444', shot: '#fca5a5', speed: 215, hp: 3600, dmg: 580, range: 260, spread: 0.22, pellets: 3, reload: 1250, cd: 330, unlock: 'core', cost: 1650 },
+  { id: 'zen',    name: 'ZEN',    role: 'Mönch • 3er-Klingen',     color: '#34d399', shot: '#a7f3d0', speed: 255, hp: 2750, dmg: 360, range: 380, spread: 0.18, pellets: 3, reload: 1050, cd: 240, unlock: 'core', cost: 1950 },
+  { id: 'bolt',   name: 'BOLT-X', role: 'Stürmer • Turbo-Schuss',  color: '#0ea5e9', shot: '#7dd3fc', speed: 275, hp: 2500, dmg: 410, range: 410, spread: 0.07, pellets: 2, reload: 1020, cd: 220, unlock: 'core', cost: 2300 },
+  { id: 'shade',  name: 'SHADE',  role: 'Schatten • Nacht-Klinge', color: '#a855f7', shot: '#e9d5ff', speed: 270, hp: 2400, dmg: 470, range: 370, spread: 0.12, pellets: 2, reload: 1040, cd: 230, unlock: 'gem',  cost: 165 },
+  { id: 'forge',  name: 'FORGE',  role: 'Schmied • Schwer-Hammer', color: '#d97706', shot: '#fde68a', speed: 200, hp: 4100, dmg: 690, range: 290, spread: 0.15, pellets: 2, reload: 1450, cd: 390, unlock: 'core', cost: 2700 },
+  { id: 'echo',   name: 'ECHO',   role: 'Welle • Resonanz-Salve',  color: '#2dd4bf', shot: '#99f6e4', speed: 250, hp: 2600, dmg: 350, range: 400, spread: 0.20, pellets: 3, reload: 1120, cd: 260, unlock: 'core', cost: 3100 },
+  { id: 'flux',   name: 'FLUX',   role: 'Reaktor • Mega-Impuls',   color: '#ec4899', shot: '#fbcfe8', speed: 240, hp: 2850, dmg: 720, range: 460, spread: 0.03, pellets: 1, reload: 1300, cd: 340, unlock: 'gem',  cost: 210 },
+  { id: 'drift',  name: 'DRIFT',  role: 'Racer • Kanten-Schuss',   color: '#84cc16', shot: '#d9f99d', speed: 295, hp: 2350, dmg: 330, range: 380, spread: 0.11, pellets: 2, reload: 960,  cd: 200, unlock: 'core', cost: 3600 },
+  { id: 'aegis',  name: 'AEGIS',  role: 'Wächter • Schild-Sturm',  color: '#38bdf8', shot: '#bae6fd', speed: 210, hp: 4200, dmg: 490, range: 340, spread: 0.16, pellets: 3, reload: 1300, cd: 320, unlock: 'core', cost: 4200 },
+  { id: 'chrono', name: 'CHRONO', role: 'Zeit • Präzisions-Salve', color: '#818cf8', shot: '#c7d2fe', speed: 255, hp: 2700, dmg: 440, range: 480, spread: 0.06, pellets: 2, reload: 1100, cd: 250, unlock: 'core', cost: 4900 },
+  { id: 'vortex', name: 'VORTEX', role: 'Sturm • Wirbel-Schrot',   color: '#14b8a6', shot: '#5eead4', speed: 245, hp: 3100, dmg: 420, range: 310, spread: 0.42, pellets: 5, reload: 1250, cd: 310, unlock: 'gem',  cost: 280 },
+  { id: 'omega',  name: 'OMEGA',  role: 'Apex • König der Arena',  color: '#fbbf24', shot: '#fef08a', speed: 270, hp: 3800, dmg: 620, range: 470, spread: 0.14, pellets: 3, reload: 1020, cd: 220, unlock: 'gem',  cost: 420 }
 ];
 
-// Verschiedene Charakter-Designs mit eigenem 3D-Stil & teuren Gem-Preisen
 function getDesigns(c) {
   return [
-    { id: 'classic', style: 'visor',  name: 'Klassik 3D',   color: c.color,   shot: c.shot,    cost: 0 },
-    { id: 'cyber',   style: 'horns',  name: 'Cyber Helm',   color: '#00f5d4', shot: '#00bbf9', cost: 75 },
-    { id: 'inferno', style: 'crown',  name: 'Inferno Krone',color: '#ff5400', shot: '#ffbd00', cost: 135 },
-    { id: 'mecha',   style: 'mecha',  name: 'Mecha Panzer', color: '#94a3b8', shot: '#38bdf8', cost: 210 }
+    { id: 'classic', style: 'visor', name: 'Klassik 3D',    color: c.color,   shot: c.shot,    cost: 0 },
+    { id: 'cyber',   style: 'horns', name: 'Cyber Helm',    color: '#00f5d4', shot: '#00bbf9', cost: 75 },
+    { id: 'inferno', style: 'crown', name: 'Inferno Krone', color: '#ff5400', shot: '#ffbd00', cost: 135 },
+    { id: 'mecha',   style: 'mecha', name: 'Mecha Panzer',  color: '#94a3b8', shot: '#38bdf8', cost: 210 }
   ];
 }
 
-// Volt Pass (10 Stufen mit echten Belohnungen)
 const VOLT_PASS_TIERS = [
-  { tier: 1,  req: 30,  rewardText: '+150 ⚡ Kerne',        cores: 150, gems: 0,  pts: 25 },
-  { tier: 2,  req: 75,  rewardText: '+20 💎 Gems',          cores: 0,   gems: 20, pts: 35 },
-  { tier: 3,  req: 130, rewardText: '+260 ⚡ Kerne',        cores: 260, gems: 0,  pts: 50 },
-  { tier: 4,  req: 195, rewardText: '+35 💎 Gems',          cores: 0,   gems: 35, pts: 65 },
-  { tier: 5,  req: 270, rewardText: '+400 ⚡ & +25 💎',     cores: 400, gems: 25, pts: 80 },
-  { tier: 6,  req: 360, rewardText: '+55 💎 Gems',          cores: 0,   gems: 55, pts: 100 },
-  { tier: 7,  req: 460, rewardText: '+650 ⚡ Kerne',        cores: 650, gems: 0,  pts: 120 },
-  { tier: 8,  req: 580, rewardText: '+80 💎 Gems',          cores: 0,   gems: 80, pts: 150 },
-  { tier: 9,  req: 720, rewardText: '+950 ⚡ & +50 💎',     cores: 950, gems: 50, pts: 180 },
-  { tier: 10, req: 900, rewardText: '+150 💎 Mega-Pack',    cores: 1200,gems: 150,pts: 250 }
+  { tier: 1,  req: 30,  rewardText: '+180 ⚡ Kerne',      cores: 180,  gems: 0,   pts: 25 },
+  { tier: 2,  req: 75,  rewardText: '+25 💎 Gems',        cores: 0,    gems: 25,  pts: 35 },
+  { tier: 3,  req: 130, rewardText: '+300 ⚡ Kerne',      cores: 300,  gems: 0,   pts: 50 },
+  { tier: 4,  req: 195, rewardText: '+40 💎 Gems',        cores: 0,    gems: 40,  pts: 65 },
+  { tier: 5,  req: 270, rewardText: '+450 ⚡ & +30 💎',   cores: 450,  gems: 30,  pts: 80 },
+  { tier: 6,  req: 360, rewardText: '+60 💎 Gems',        cores: 0,    gems: 60,  pts: 100 },
+  { tier: 7,  req: 460, rewardText: '+700 ⚡ Kerne',      cores: 700,  gems: 0,   pts: 120 },
+  { tier: 8,  req: 580, rewardText: '+85 💎 Gems',        cores: 0,    gems: 85,  pts: 150 },
+  { tier: 9,  req: 720, rewardText: '+1000 ⚡ & +55 💎',  cores: 1000, gems: 55,  pts: 180 },
+  { tier: 10, req: 900, rewardText: '+160 💎 Mega-Pack',  cores: 1400, gems: 160, pts: 250 }
 ];
 
 function createFreshAccount(username, password) {
@@ -752,10 +774,10 @@ function createFreshAccount(username, password) {
   return {
     username,
     password,
-    cores: 120,
-    gems: 25,
+    cores: 140,
+    gems: 30,
     powerPts: 20,
-    passXp: 0,
+    passXp: 35, // Stufe 1 direkt abholbereit zum Testen
     claimedPass: [],
     selectedId: 'volt',
     mode: 'solo',
@@ -769,8 +791,8 @@ function createFreshAccount(username, password) {
       { name: 'NeonFox', online: true }
     ],
     chats: {
-      VoltBot: [{ from: 'VoltBot', text: 'Willkommen bei VOLT CLASH! Spiel Runden für den Volt Pass!' }],
-      NeonFox: [{ from: 'NeonFox', text: 'Skins kosten ordentlich Gems — spar gut!' }]
+      VoltBot: [{ from: 'VoltBot', text: 'Tippe kurz auf FIRE für Auto-Aim oder ziehe den Stick zum Zielen!' }],
+      NeonFox: [{ from: 'NeonFox', text: 'Im Volt Pass wartet schon Stufe 1 auf dich!' }]
     }
   };
 }
@@ -800,7 +822,6 @@ function saveDeviceStore() {
   localStorage.setItem(DEVICE_STORE_KEY, JSON.stringify(deviceStore));
 }
 
-// Teure Upgrade-Kosten
 function dmgUpgradeCost(lvl) {
   return 220 + (lvl - 1) * 180;
 }
@@ -824,22 +845,22 @@ function checkPortrait() {
   isPortrait = window.innerHeight > window.innerWidth;
   document.getElementById('portrait-lock').style.display = isPortrait ? 'flex' : 'none';
   if (isPortrait) {
-    stick.active = false;
-    stick.dx = 0; stick.dy = 0;
+    stick.active = false; stick.dx = 0; stick.dy = 0;
+    aimStick.active = false; aimStick.dx = 0; aimStick.dy = 0;
     firing = false;
   }
 }
 window.addEventListener('resize', () => { resizeCanvas(); checkPortrait(); });
 window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); checkPortrait(); }, 80));
 
-// Auth-Logik (max 2 Accounts pro Gerät)
+// Auth-Logik
 function renderAuthScreen() {
   document.getElementById('acc-count-label').textContent = `${deviceStore.accounts.length}/${MAX_ACCOUNTS_PER_DEVICE}`;
   const list = document.getElementById('saved-accounts-list');
   list.innerHTML = '';
 
   if (deviceStore.accounts.length === 0) {
-    list.innerHTML = '<div style="font-size:11px;color:#94a3b8;">Noch kein Account auf diesem Gerät erstellt.</div>';
+    list.innerHTML = '<div style="font-size:11px;color:#94a3b8;">Noch kein Account erstellt (max. 2).</div>';
   } else {
     deviceStore.accounts.forEach(acc => {
       const row = document.createElement('div');
@@ -858,11 +879,8 @@ function renderAuthScreen() {
   }
 }
 
-document.getElementById('btn-register').onclick = () => {
-  const u = document.getElementById('auth-user').value.trim();
-  const p = document.getElementById('auth-pass').value;
+function registerAccountWith(u, p) {
   const msg = document.getElementById('auth-msg');
-
   if (deviceStore.accounts.length >= MAX_ACCOUNTS_PER_DEVICE) {
     msg.textContent = 'Limit erreicht: Auf diesem Gerät sind maximal 2 Accounts erlaubt!';
     return;
@@ -886,6 +904,17 @@ document.getElementById('btn-register').onclick = () => {
   currentAcc = newAcc;
   saveDeviceStore();
   enterLobby();
+}
+
+document.getElementById('btn-register').onclick = () => {
+  const u = document.getElementById('auth-user').value.trim();
+  const p = document.getElementById('auth-pass').value;
+  registerAccountWith(u, p);
+};
+
+document.getElementById('btn-quick-acc').onclick = () => {
+  const num = deviceStore.accounts.length + 1;
+  registerAccountWith(`VoltPlayer${num}`, '1234');
 };
 
 document.getElementById('btn-login').onclick = () => {
@@ -927,19 +956,16 @@ function enterLobby() {
   renderLobby();
 }
 
-// 3D-ähnlicher Charakter-Renderer (Schattierung, Glanzlicht, Schultern & Designs)
 function draw3DCharacter(ctx, cx, cy, scale, color, shotColor, designStyle, angle = 0) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
 
-  // Bodenschatten
   ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
   ctx.beginPath();
   ctx.ellipse(0, 32, 24, 8, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Schultern / Torso mit 3D-Verlauf
   const bodyGrad = ctx.createLinearGradient(-18, -8, 18, 24);
   bodyGrad.addColorStop(0, '#ffffff');
   bodyGrad.addColorStop(0.18, color);
@@ -954,13 +980,11 @@ function draw3DCharacter(ctx, cx, cy, scale, color, shotColor, designStyle, angl
   ctx.stroke();
 
   if (designStyle === 'mecha') {
-    // Schulterplatten
     ctx.fillStyle = '#334155';
     ctx.fillRect(-22, -5, 8, 14);
     ctx.fillRect(14, -5, 8, 14);
   }
 
-  // Kopf mit 3D-Shading
   const headGrad = ctx.createRadialGradient(-5, -24, 2, 0, -18, 17);
   headGrad.addColorStop(0, '#ffffff');
   headGrad.addColorStop(0.35, color);
@@ -974,7 +998,6 @@ function draw3DCharacter(ctx, cx, cy, scale, color, shotColor, designStyle, angl
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Design-Extras am Kopf
   if (designStyle === 'horns') {
     ctx.fillStyle = shotColor;
     ctx.beginPath();
@@ -989,7 +1012,6 @@ function draw3DCharacter(ctx, cx, cy, scale, color, shotColor, designStyle, angl
     ctx.closePath(); ctx.fill();
   }
 
-  // Visier
   const vx = Math.cos(angle) * 4;
   const vy = Math.sin(angle) * 3;
   ctx.fillStyle = '#071329';
@@ -1035,10 +1057,8 @@ function renderLobby() {
   const maxReq = VOLT_PASS_TIERS[VOLT_PASS_TIERS.length - 1].req;
   const pct = Math.min(100, Math.round(((currentAcc.passXp || 0) / maxReq) * 100));
   document.getElementById('pass-lvl').textContent = pTier;
+  document.getElementById('pass-xp-mini').textContent = currentAcc.passXp || 0;
   document.getElementById('pass-fill').style.width = `${pct}%`;
-
-  document.getElementById('mode-label').textContent = currentAcc.mode === '2p' ? '2P LOKAL' : 'SOLO SHOWDOWN';
-  document.getElementById('mode-sub').textContent = currentAcc.mode === '2p' ? 'Tippen für Solo Showdown' : 'Tippen für 2P Lokal';
 
   const hCanvas = document.getElementById('hero-stage-canvas');
   const hCtx = hCanvas.getContext('2d');
@@ -1046,7 +1066,7 @@ function renderLobby() {
   draw3DCharacter(hCtx, hCanvas.width / 2, hCanvas.height / 2 + 6, 1.35, des.color, des.shot, des.style, 0.2);
 }
 
-// Drawer-Tabs: clashers, skins, pass, friends
+// Drawer
 let activeDrawerTab = 'clashers';
 let selectedFriendName = null;
 
@@ -1078,22 +1098,29 @@ function renderStandardDrawer() {
   const unlocked = Boolean(currentAcc.unlocked[c.id]);
   const upgCost = dmgUpgradeCost(lvl);
 
-  document.getElementById('drawer-hero-name').textContent = c.name;
-  document.getElementById('drawer-hero-desc').textContent = c.role;
-  document.getElementById('drawer-lvl').textContent = lvl;
-  document.getElementById('drawer-dmg').textContent = st.dmg;
-  document.getElementById('drawer-hp').textContent = st.hp;
-
   const upgBtn = document.getElementById('drawer-upg-btn');
+
   if (activeDrawerTab === 'pass') {
-    upgBtn.textContent = `PASS-XP: ${currentAcc.passXp || 0} / 900`;
-    upgBtn.disabled = true;
-  } else if (!unlocked) {
-    upgBtn.textContent = 'NICHT FREIGESCHALTET';
-    upgBtn.disabled = true;
+    document.getElementById('drawer-hero-name').textContent = 'VOLT PASS';
+    document.getElementById('drawer-hero-desc').textContent = 'Sammle XP in Matches & hole Belohnungen';
+    document.getElementById('drawer-lvl').textContent = `${getCurrentPassTier()} / 10`;
+    document.getElementById('drawer-dmg').textContent = `${currentAcc.passXp || 0} XP`;
+    document.getElementById('drawer-hp').textContent = `${(currentAcc.claimedPass || []).length} abgeholt`;
+    upgBtn.textContent = '+50 PASS-XP HOLEN (GRATIS)';
+    upgBtn.disabled = false;
   } else {
-    upgBtn.textContent = `SCHADEN + (⚡ ${upgCost})`;
-    upgBtn.disabled = currentAcc.cores < upgCost;
+    document.getElementById('drawer-hero-name').textContent = c.name;
+    document.getElementById('drawer-hero-desc').textContent = c.role;
+    document.getElementById('drawer-lvl').textContent = lvl;
+    document.getElementById('drawer-dmg').textContent = st.dmg;
+    document.getElementById('drawer-hp').textContent = st.hp;
+    if (!unlocked) {
+      upgBtn.textContent = 'NICHT FREIGESCHALTET';
+      upgBtn.disabled = true;
+    } else {
+      upgBtn.textContent = `SCHADEN + (⚡ ${upgCost})`;
+      upgBtn.disabled = currentAcc.cores < upgCost;
+    }
   }
 
   const grid = document.getElementById('drawer-grid');
@@ -1183,14 +1210,15 @@ function renderStandardDrawer() {
       const reached = (currentAcc.passXp || 0) >= p.req;
       const claimed = (currentAcc.claimedPass || []).includes(p.tier);
       const card = document.createElement('div');
-      card.className = `slot-card ${claimed ? 'active' : reached ? '' : 'locked'}`;
-      const btnText = claimed ? 'ABGEHOLT' : reached ? 'BELOHNUNG HOLEN' : `BENÖTIGT ${p.req} XP`;
+      card.className = `slot-card ${claimed ? 'active' : reached ? 'ready' : 'locked'}`;
+      const btnText = claimed ? '✓ ABGEHOLT' : reached ? 'JETZT ABHOLEN!' : `AB ${p.req} XP`;
       card.innerHTML = `
         <div class="slot-head"><span>STUFE ${p.tier}</span><span>${p.rewardText}</span></div>
         <div class="slot-sub">${btnText}</div>
       `;
       card.onclick = () => {
         if (isPortrait || !reached || claimed) return;
+        if (!currentAcc.claimedPass) currentAcc.claimedPass = [];
         currentAcc.claimedPass.push(p.tier);
         currentAcc.cores += p.cores;
         currentAcc.gems += p.gems;
@@ -1203,6 +1231,28 @@ function renderStandardDrawer() {
     });
   }
 }
+
+document.getElementById('drawer-upg-btn').onclick = () => {
+  if (isPortrait || !currentAcc) return;
+  if (activeDrawerTab === 'pass') {
+    currentAcc.passXp = (currentAcc.passXp || 0) + 50;
+    saveDeviceStore();
+    renderStandardDrawer();
+    renderLobby();
+    return;
+  }
+  const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
+  if (!currentAcc.unlocked[c.id]) return;
+  const lvl = currentAcc.levels[c.id] || 1;
+  const cost = dmgUpgradeCost(lvl);
+  if (currentAcc.cores >= cost) {
+    currentAcc.cores -= cost;
+    currentAcc.levels[c.id] = lvl + 1;
+    saveDeviceStore();
+    renderStandardDrawer();
+    renderLobby();
+  }
+};
 
 function renderFriendsAndChat() {
   const fList = document.getElementById('friends-list');
@@ -1244,7 +1294,7 @@ document.getElementById('friend-add-btn').onclick = () => {
   if (!currentAcc.friends.some(f => f.name.toLowerCase() === name.toLowerCase())) {
     currentAcc.friends.push({ name, online: true });
     if (!currentAcc.chats[name]) {
-      currentAcc.chats[name] = [{ from: name, text: `Hey ${currentAcc.username}, lass uns brawler-Matches spielen!` }];
+      currentAcc.chats[name] = [{ from: name, text: `Hey ${currentAcc.username}, bereit für Volt Clash?` }];
     }
     selectedFriendName = name;
     inp.value = '';
@@ -1260,7 +1310,7 @@ document.getElementById('chat-send-btn').onclick = () => {
   if (!txt) return;
   if (!currentAcc.chats[selectedFriendName]) currentAcc.chats[selectedFriendName] = [];
   currentAcc.chats[selectedFriendName].push({ from: currentAcc.username, text: txt });
-  currentAcc.chats[selectedFriendName].push({ from: selectedFriendName, text: `Gute Nachricht! Bereit für das nächste Match?` });
+  currentAcc.chats[selectedFriendName].push({ from: selectedFriendName, text: `Stark! Lass uns gleich das nächste Match gewinnen.` });
   inp.value = '';
   saveDeviceStore();
   renderFriendsAndChat();
@@ -1279,29 +1329,7 @@ document.getElementById('tab-pass').onclick = () => openDrawer('pass');
 document.getElementById('tab-friends').onclick = () => openDrawer('friends');
 document.getElementById('close-drawer-btn').onclick = () => document.getElementById('modal-drawer').classList.add('hidden');
 
-document.getElementById('drawer-upg-btn').onclick = () => {
-  if (isPortrait || !currentAcc) return;
-  const c = CLASHERS.find(x => x.id === currentAcc.selectedId) || CLASHERS[0];
-  if (!currentAcc.unlocked[c.id]) return;
-  const lvl = currentAcc.levels[c.id] || 1;
-  const cost = dmgUpgradeCost(lvl);
-  if (currentAcc.cores >= cost) {
-    currentAcc.cores -= cost;
-    currentAcc.levels[c.id] = lvl + 1;
-    saveDeviceStore();
-    renderStandardDrawer();
-    renderLobby();
-  }
-};
-
-document.getElementById('mode-picker').onclick = () => {
-  if (isPortrait || !currentAcc) return;
-  currentAcc.mode = currentAcc.mode === 'solo' ? '2p' : 'solo';
-  saveDeviceStore();
-  renderLobby();
-};
-
-// Arena-Gameplay
+// Arena-Gameplay mit Dual-Stick (Links Bewegen, Rechts Zielen + Auto-Aim)
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 const W_W = 1600;
@@ -1322,12 +1350,14 @@ let fighters = [];
 let bullets = [];
 let walls = [];
 let crates = [];
+
 let stick = { active: false, id: null, dx: 0, dy: 0 };
+let aimStick = { active: false, id: null, dx: 0, dy: 0 };
 let firing = false;
 
 const stickZone = document.getElementById('stick-zone');
 const stickKnob = document.getElementById('stick-knob');
-const stickMax = 31;
+const stickMax = 32;
 
 function moveStick(cx, cy) {
   const r = stickZone.getBoundingClientRect();
@@ -1348,34 +1378,88 @@ stickZone.addEventListener('touchstart', e => {
   moveStick(t.clientX, t.clientY);
 }, { passive: false });
 
+// Rechter Ziel-Stick (Ziehen = manuell zielen, Antippen/Loslassen = Auto-Aim Schuss)
+const aimZone = document.getElementById('aim-zone');
+const aimKnob = document.getElementById('aim-knob');
+const aimMax = 26;
+
+function moveAimStick(cx, cy) {
+  const r = aimZone.getBoundingClientRect();
+  let dx = cx - (r.left + r.width / 2);
+  let dy = cy - (r.top + r.height / 2);
+  const d = Math.hypot(dx, dy);
+  if (d > aimMax) { dx = (dx / d) * aimMax; dy = (dy / d) * aimMax; }
+  aimStick.dx = dx / aimMax;
+  aimStick.dy = dy / aimMax;
+  aimKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+}
+
+function findNearestTarget(u) {
+  let near = null, bestD = 9999;
+  for (const o of fighters) {
+    if (o.id !== u.id && o.alive) {
+      const d = Math.hypot(o.x - u.x, o.y - u.y);
+      if (d < bestD) { bestD = d; near = o; }
+    }
+  }
+  return { near, bestD };
+}
+
+aimZone.addEventListener('touchstart', e => {
+  if (isPortrait) return;
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  aimStick.active = true;
+  aimStick.id = t.identifier;
+  aimStick.dx = 0;
+  aimStick.dy = 0;
+  firing = true;
+}, { passive: false });
+
 window.addEventListener('touchmove', e => {
-  if (!stick.active || isPortrait) return;
+  if (isPortrait) return;
   for (const t of e.changedTouches) {
-    if (t.identifier === stick.id) { e.preventDefault(); moveStick(t.clientX, t.clientY); }
+    if (stick.active && t.identifier === stick.id) {
+      e.preventDefault();
+      moveStick(t.clientX, t.clientY);
+    }
+    if (aimStick.active && t.identifier === aimStick.id) {
+      e.preventDefault();
+      moveAimStick(t.clientX, t.clientY);
+    }
   }
 }, { passive: false });
 
-function stopStick(e) {
-  if (!stick.active) return;
+function handleTouchEnd(e) {
   for (const t of e.changedTouches) {
-    if (t.identifier === stick.id) {
+    if (stick.active && t.identifier === stick.id) {
       stick.active = false; stick.id = null; stick.dx = 0; stick.dy = 0;
       stickKnob.style.transform = 'translate(0px, 0px)';
     }
+    if (aimStick.active && t.identifier === aimStick.id) {
+      const p1 = fighters.find(f => f.ctrl === 'p1');
+      if (p1 && p1.alive) {
+        // Beim Loslassen noch einen gezielten Schuss abgeben
+        if (Math.hypot(aimStick.dx, aimStick.dy) < 0.22) {
+          const { near } = findNearestTarget(p1);
+          if (near) p1.angle = Math.atan2(near.y - p1.y, near.x - p1.x);
+        }
+        shootUnit(p1);
+      }
+      aimStick.active = false; aimStick.id = null; aimStick.dx = 0; aimStick.dy = 0;
+      aimKnob.style.transform = 'translate(0px, 0px)';
+      firing = false;
+    }
   }
 }
-window.addEventListener('touchend', stopStick);
-window.addEventListener('touchcancel', stopStick);
-
-const btnFire = document.getElementById('btn-fire');
-btnFire.addEventListener('touchstart', e => { if (!isPortrait) { e.preventDefault(); firing = true; } }, { passive: false });
-btnFire.addEventListener('touchend', e => { e.preventDefault(); firing = false; });
+window.addEventListener('touchend', handleTouchEnd);
+window.addEventListener('touchcancel', handleTouchEnd);
 
 document.getElementById('btn-dash').addEventListener('touchstart', e => {
   if (isPortrait) return;
   e.preventDefault();
   const p1 = fighters.find(f => f.ctrl === 'p1');
-  if (p1 && p1.alive && p1.dashCd <= 0) { p1.dashT = 0.15; p1.dashCd = 1.5; }
+  if (p1 && p1.alive && p1.dashCd <= 0) { p1.dashT = 0.16; p1.dashCd = 1.4; }
 }, { passive: false });
 
 document.getElementById('btn-super').addEventListener('touchstart', e => {
@@ -1384,12 +1468,14 @@ document.getElementById('btn-super').addEventListener('touchstart', e => {
   const p1 = fighters.find(f => f.ctrl === 'p1');
   if (p1 && p1.alive && p1.superP >= 100) {
     p1.superP = 0;
+    const { near } = findNearestTarget(p1);
+    if (near) p1.angle = Math.atan2(near.y - p1.y, near.x - p1.x);
     for (let i = 0; i < 8; i++) {
       const a = p1.angle + (i / 8) * Math.PI * 2;
       bullets.push({
         owner: p1.id, x: p1.x + Math.cos(a) * 20, y: p1.y + Math.sin(a) * 20,
-        vx: Math.cos(a) * 580, vy: Math.sin(a) * 580,
-        dmg: Math.round(p1.dmg * 0.9), dist: p1.range * 1.2, color: '#ffd000', r: 7, isSuper: true
+        vx: Math.cos(a) * 600, vy: Math.sin(a) * 600,
+        dmg: Math.round(p1.dmg * 0.9), dist: p1.range * 1.25, color: '#ffd000', r: 8, isSuper: true
       });
     }
   }
@@ -1419,7 +1505,7 @@ function makeUnit(id, x, y, base, lvl, design, ctrl, bot) {
     color: bot ? '#f97316' : design.color,
     shot: bot ? '#fdba74' : design.shot,
     style: bot ? 'visor' : design.style,
-    x, y, r: 18, angle: 0,
+    x, y, r: 19, angle: 0,
     speed: base.speed, maxHp: st.hp, hp: st.hp, dmg: st.dmg,
     range: base.range, spread: base.spread, pellets: base.pellets,
     reloadMs: base.reload, cdMs: base.cd,
@@ -1478,11 +1564,11 @@ function shootUnit(u) {
   for (let i = 0; i < u.pellets; i++) {
     const off = u.pellets === 1 ? 0 : ((i / (u.pellets - 1)) - 0.5) * u.spread;
     const a = u.angle + off;
-    const spd = u.range > 480 ? 720 : 540;
+    const spd = u.range > 480 ? 740 : 560;
     bullets.push({
       owner: u.id, x: u.x + Math.cos(a) * 20, y: u.y + Math.sin(a) * 20,
       vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
-      dmg: u.dmg, dist: u.range, color: u.shot, r: 5.5, isSuper: false
+      dmg: u.dmg, dist: u.range, color: u.shot, r: 7.5, isSuper: false
     });
   }
 }
@@ -1511,20 +1597,31 @@ function stepUnit(u, dt) {
     if (stick.active) { mx = stick.dx; my = stick.dy; }
     const len = Math.hypot(mx, my);
     if (len > 1) { mx /= len; my /= len; }
-    if (len > 0.15) u.angle = Math.atan2(my, mx);
+
+    const aimLen = Math.hypot(aimStick.dx, aimStick.dy);
+    const { near } = findNearestTarget(u);
+
+    if (aimStick.active && aimLen >= 0.22) {
+      // Manuelles Zielen mit rechtem Stick
+      u.angle = Math.atan2(aimStick.dy, aimStick.dx);
+    } else if (near) {
+      // Auto-Aim auf den nächsten Gegner
+      u.angle = Math.atan2(near.y - u.y, near.x - u.x);
+    } else if (len > 0.15) {
+      u.angle = Math.atan2(my, mx);
+    }
+
     if (firing) want = true;
   } else {
     u.aiT -= dt;
-    if (u.aiT <= 0) { u.aiT = 0.5 + Math.random() * 0.7; const a = Math.random() * Math.PI * 2; u.aiDir = { x: Math.cos(a), y: Math.sin(a) }; }
-    mx = u.aiDir.x; my = u.aiDir.y;
-    let near = null, bd = 9999;
-    for (const o of fighters) {
-      if (o.id !== u.id && o.alive) {
-        const d = Math.hypot(o.x - u.x, o.y - u.y);
-        if (d < bd) { bd = d; near = o; }
-      }
+    if (u.aiT <= 0) {
+      u.aiT = 0.55 + Math.random() * 0.7;
+      const a = Math.random() * Math.PI * 2;
+      u.aiDir = { x: Math.cos(a), y: Math.sin(a) };
     }
-    if (near && bd < u.range + 80) {
+    mx = u.aiDir.x; my = u.aiDir.y;
+    const { near, bestD } = findNearestTarget(u);
+    if (near && bestD < u.range + 70) {
       u.angle = Math.atan2(near.y - u.y, near.x - u.x);
       if (u.ammo >= 2) want = true;
     } else if (Math.hypot(mx, my) > 0.1) {
@@ -1560,7 +1657,7 @@ function stepBullets(dt, p1) {
         const ny = Math.max(cr.y, Math.min(b.y, cr.y + cr.h));
         if (Math.hypot(b.x - nx, b.y - ny) < b.r) {
           cr.hp -= b.dmg;
-          if (cr.hp <= 0) { crates.splice(c, 1); if (b.owner === p1.id) gainCores += 8; }
+          if (cr.hp <= 0) { crates.splice(c, 1); if (b.owner === p1.id) gainCores += 12; }
           gone = true; break;
         }
       }
@@ -1568,16 +1665,17 @@ function stepBullets(dt, p1) {
     if (!gone) {
       for (const t of fighters) {
         if (!t.alive || t.id === b.owner) continue;
-        if (Math.hypot(t.x - b.x, t.y - b.y) < t.r + b.r) {
+        // Großzügigere Hitbox für leichteres Treffen
+        if (Math.hypot(t.x - b.x, t.y - b.y) < t.r + b.r + 5) {
           t.hp -= b.dmg;
           const atk = fighters.find(x => x.id === b.owner);
-          if (atk && !b.isSuper) atk.superP = Math.min(100, atk.superP + 25);
+          if (atk && !b.isSuper) atk.superP = Math.min(100, atk.superP + 26);
           if (t.hp <= 0) {
-            t.alive = false; t.respT = 4;
+            t.alive = false; t.respT = 3.5;
             if (b.owner === p1.id) {
               kills += 1;
-              gainCores += 12;
-              if (kills % 5 === 0) gainGems += 2;
+              gainCores += 18;
+              if (kills % 3 === 0) gainGems += 3;
             }
           }
           gone = true; break;
@@ -1588,7 +1686,7 @@ function stepBullets(dt, p1) {
   }
 }
 
-function drawGame(camX, camY) {
+function drawGame(camX, camY, p1) {
   ctx.fillStyle = '#081836';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.save();
@@ -1608,6 +1706,20 @@ function drawGame(camX, camY) {
     ctx.fillStyle = '#92400e'; ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
     ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(cr.x, cr.y, cr.w, cr.h);
   }
+
+  // Ziel-Linie (Brawl-Stars-Aim-Vorschau) für den Spieler
+  if (p1 && p1.alive) {
+    ctx.save();
+    ctx.strokeStyle = aimStick.active ? 'rgba(255, 208, 0, 0.65)' : 'rgba(125, 211, 252, 0.35)';
+    ctx.lineWidth = 8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p1.x + Math.cos(p1.angle) * 24, p1.y + Math.sin(p1.angle) * 24);
+    ctx.lineTo(p1.x + Math.cos(p1.angle) * p1.range, p1.y + Math.sin(p1.angle) * p1.range);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   for (const b of bullets) {
     ctx.fillStyle = b.color;
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
@@ -1638,7 +1750,7 @@ function gameLoop(now) {
 
     const camX = Math.max(0, Math.min(W_W - canvas.width, p1.x - canvas.width / 2));
     const camY = Math.max(0, Math.min(W_H - canvas.height, p1.y - canvas.height / 2));
-    drawGame(camX, camY);
+    drawGame(camX, camY, p1);
 
     document.getElementById('g-kills').textContent = kills;
     document.getElementById('g-cores').textContent = gainCores;
@@ -1646,13 +1758,13 @@ function gameLoop(now) {
     document.getElementById('g-hp').textContent = Math.max(0, Math.round(p1.hp));
     document.getElementById('g-super').textContent = `${Math.floor(p1.superP)}%`;
 
-    if (kills >= 8 || (!p1.alive && p1.respT > 3.2)) {
+    if (kills >= 6 || (!p1.alive && p1.respT > 2.8)) {
       inGame = false;
-      const earnedT = kills * 5;
-      const earnedPassXp = 25 + kills * 15;
+      const earnedT = kills * 6;
+      const earnedPassXp = 35 + kills * 20;
       currentAcc.cores += gainCores;
       currentAcc.gems += gainGems;
-      currentAcc.powerPts += kills * 4;
+      currentAcc.powerPts += kills * 5;
       currentAcc.passXp = (currentAcc.passXp || 0) + earnedPassXp;
       currentAcc.trophies[currentAcc.selectedId] = (currentAcc.trophies[currentAcc.selectedId] || 0) + earnedT;
       saveDeviceStore();
